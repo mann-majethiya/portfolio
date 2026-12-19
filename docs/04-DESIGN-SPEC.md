@@ -106,7 +106,6 @@ Copy this block for each section.
 - Nav items, order, CTA button, mobile menu behavior.
 - Footer content and links.
 - 404 page design.
-- Project detail template (if present): layout, fields, next/previous project link.
 
 ## 6. Agent-side verification loop
 Antigravity should, after building each section:

@@ -52,7 +52,7 @@ Replace the Framer-hosted portfolio with a self-owned Next.js site on Vercel tha
 | FR-10 | Seed script recreates the full current Framer content in a fresh database. |
 
 ## 5. Non-functional requirements
-- **Performance:** Lighthouse ≥ 90 (all categories) on home and one project page, mobile profile.
+- **Performance:** Lighthouse ≥ 90 (all categories) on home and one discipline page, mobile profile.
 - **Reliability:** public site keeps working from cached/static output even if the DB is briefly unavailable.
 - **Security:** see `05-ADMIN-PANEL.md` §6.
 - **Maintainability:** adding a section type touches one folder + one registry line.

@@ -18,7 +18,7 @@ Contact form ──► /api/contact ──► Neon + Resend
 
 ## 3. Rendering & caching
 - Public pages: Server Components, data fetched with tagged cache (`unstable_cache` / `use cache` as supported by the installed Next version).
-- Tags: `site`, `page:<slug>`, `project:<slug>`, `projects`, `collection:<name>`.
+- Tags: `site`, `page:<slug>`, `discipline:<slug>`, `projects`, `collection:<name>`.
 - Admin save → `revalidateTag` for affected tags (and `revalidatePath` for sitemap).
 - Draft preview: `/admin/preview/[pageId]` renders unpublished content with a banner; never indexed (`noindex`).
 - Admin routes are dynamic, never cached.

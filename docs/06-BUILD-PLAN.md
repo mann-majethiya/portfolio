@@ -93,7 +93,7 @@ After all sections: nav, footer, mobile menu, the four discipline pages (`/video
 
 ## Phase 9 — SEO, performance, accessibility
 **Prompt**
-> Add per-page metadata, OG images, JSON-LD, sitemap including published pages and disciplines. Audit with Lighthouse (mobile) on home and a project page; fix until ≥ 90 on all categories. Run an accessibility pass (landmarks, headings, focus, contrast, alt text, reduced motion). Verify no CLS from fonts/images.
+> Add per-page metadata, OG images, JSON-LD, sitemap including published pages and disciplines. Audit with Lighthouse (mobile) on home and a discipline page; fix until ≥ 90 on all categories. Run an accessibility pass (landmarks, headings, focus, contrast, alt text, reduced motion). Verify no CLS from fonts/images.
 
 **Accept:** Lighthouse and a11y targets met.
 
