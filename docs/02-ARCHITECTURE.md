@@ -17,11 +17,17 @@ Contact form ──► /api/contact ──► Neon + Resend
 - **Server Actions:** fewer moving parts than a separate API for an owner-only admin.
 
 ## 3. Rendering & caching
-- Public pages: Server Components, data fetched with tagged cache (`unstable_cache` / `use cache` as supported by the installed Next version).
-- Tags: `site`, `page:<slug>`, `discipline:<slug>`, `projects`, `collection:<name>`.
-- Admin save → `revalidateTag` for affected tags (and `revalidatePath` for sitemap).
-- Draft preview: `/admin/preview/[pageId]` renders unpublished content with a banner; never indexed (`noindex`).
-- Admin routes are dynamic, never cached.
+- **Caching API (Next.js 16.5.3):** Uses **`'use cache'` + `cacheTag()`** enabled via stable top-level `cacheComponents: true` and `partialPrefetching: true` in `next.config.ts`. All tag constants and invalidation helpers live in `src/lib/cache.ts` so the implementation can be swapped cleanly if needed.
+- **Tags:** `site`, `media`, `page:<slug>`, `discipline:<slug>`, `projects`, `skills`. Any query resolving `media` rows includes the `media` tag.
+- **Invalidation:** Admin Server Actions call `invalidateTagsNow(...)` (`updateTag`, immediate read-your-own-writes). Route Handlers call `invalidateTags(...)` (`revalidateTag(tag, 'max')`). Single-argument `revalidateTag(tag)` is deprecated in Next.js 16.
+- **No dynamic clock/randomness** inside Server Components or cached queries (e.g. footer copyright year comes from the DB).
+- **Draft preview:** `/admin/preview/[pageId]` renders unpublished content with a banner; never indexed (`noindex`).
+- **Admin routes** are dynamic, never cached.
+
+## 3b. Database client (`src/db/client.ts`)
+- Runtime queries use a lazy **`getDb()`** getter (never a `Proxy`, never validates env at import time) backed by `@neondatabase/serverless` + `drizzle-orm/neon-http` reading `DATABASE_URL` (pooled).
+- Migrations (`drizzle.config.ts`) and seed scripts use `DATABASE_URL_UNPOOLED` (direct).
+- **Important:** `neon-http` does **NOT** support `db.transaction()`. Use it for reads and single-statement writes. For atomic multi-statement writes, use `db.batch([...])` or add a WebSocket (`neon-serverless`) client.
 
 ## 4. Folder structure
 ```

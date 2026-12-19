@@ -1,0 +1,964 @@
+{
+  "extractedAt": "2026-12-19T09:55:00.000Z",
+  "sourceUrl": "https://youthful-table-556828.framer.app/",
+  "assets": [
+    {
+      "key": "favicon-dark",
+      "sourceUrl": "https://framerusercontent.com/sites/icons/default-favicon-dark.v1.png",
+      "filename": "favicon-dark.png",
+      "alt": "Site favicon",
+      "kind": "icon"
+    },
+    {
+      "key": "hero-portrait",
+      "sourceUrl": "https://framerusercontent.com/images/4F3ZQiN3S0Ia2mDTCwmj9nLJYMk.png?width=1086&height=1448",
+      "filename": "hero-portrait.png",
+      "alt": "Black-and-white portrait of Mann Majethiya holding a laptop",
+      "kind": "image"
+    },
+    {
+      "key": "about-portrait",
+      "sourceUrl": "https://framerusercontent.com/images/JaGvcAqyqEuvmQHTE683Z4gl1c.png?width=1176&height=1248",
+      "filename": "about-portrait.png",
+      "alt": "Mann Majethiya holding a camera gimbal, cut out against an orange circle",
+      "kind": "image"
+    },
+    {
+      "key": "disciplines-chrome-art",
+      "sourceUrl": "https://framerusercontent.com/images/QO4afeGJTpm1WcAc7A5x77VmAGE.jpg?scale-down-to=1024&width=1400&height=700",
+      "filename": "disciplines-chrome-art.jpg",
+      "alt": "Abstract black chrome 3D render with an orange circle behind it",
+      "kind": "image"
+    },
+    {
+      "key": "project-hamleys-final-render",
+      "sourceUrl": "https://framerusercontent.com/images/dXk3XPhdWdyNJeeB8cuR1CS7zXc.png?width=2000&height=2000",
+      "filename": "hamleys-final-render.png",
+      "alt": "Hamleys × Spider-Man retail experience zone final render",
+      "kind": "image"
+    },
+    {
+      "key": "project-hamleys-base-model",
+      "sourceUrl": "https://framerusercontent.com/images/10DD34hvR25lGGgqLWsJaHzkxo.png?width=1024&height=1024",
+      "filename": "hamleys-base-model.png",
+      "alt": "Hamleys × Spider-Man retail experience zone Blender base model",
+      "kind": "image"
+    },
+    {
+      "key": "project-panna-final-render",
+      "sourceUrl": "https://framerusercontent.com/images/WigbDU8VeJeHxEYPPikkHpGZJDY.png?width=1672&height=941",
+      "filename": "panna-final-render.png",
+      "alt": "Panna Football Activation stall final render",
+      "kind": "image"
+    },
+    {
+      "key": "project-panna-base-model",
+      "sourceUrl": "https://framerusercontent.com/images/2rGlA2dRUFfcXS4aQ8PWYE13Qyo.png?width=1024&height=1024",
+      "filename": "panna-base-model.png",
+      "alt": "Panna Football Activation Blender base model",
+      "kind": "image"
+    },
+    {
+      "key": "project-dirtbike-final-render",
+      "sourceUrl": "https://framerusercontent.com/images/49k1zcatKXx0mVJ7ms7vC2kqbf8.png?scale-down-to=2048&width=2500&height=2022",
+      "filename": "dirtbike-final-render.png",
+      "alt": "Dirt Bike Event Stall final render",
+      "kind": "image"
+    },
+    {
+      "key": "project-dirtbike-base-model",
+      "sourceUrl": "https://framerusercontent.com/images/g0JFJFBsreDvUBEkFanOWpGIES4.png?width=990&height=792",
+      "filename": "dirtbike-base-model.png",
+      "alt": "Dirt Bike Event Stall Blender base model",
+      "kind": "image"
+    },
+    {
+      "key": "project-dirtbike-real-stall",
+      "sourceUrl": "https://framerusercontent.com/images/tCHpoCWHEkoGBonvaQPdkbvtobY.jpg?scale-down-to=1024&width=960&height=1280",
+      "filename": "dirtbike-real-stall.jpg",
+      "alt": "Dirt Bike Event Stall executed real stall photograph",
+      "kind": "image"
+    },
+    {
+      "key": "project-souled-final-render",
+      "sourceUrl": "https://framerusercontent.com/images/hjgmM4IgfPGX2bd4S5yvBZWGN0.png?width=1344&height=752",
+      "filename": "souled-store-final-render.png",
+      "alt": "The Souled Store retail experience concept final render",
+      "kind": "image"
+    },
+    {
+      "key": "project-souled-base-model",
+      "sourceUrl": "https://framerusercontent.com/images/2rP5kcW7TyyWCvSf4XIj6aigWXQ.jpg?scale-down-to=1024&width=1600&height=900",
+      "filename": "souled-store-base-model.jpg",
+      "alt": "The Souled Store retail experience concept Blender base model",
+      "kind": "image"
+    },
+    {
+      "key": "cv-pdf",
+      "sourceUrl": "https://drive.google.com/uc?export=download&id=15yE4XaCLYsVAXQr0YqJwxEoLDecmpX1l",
+      "filename": "mann-majethiya-cv.pdf",
+      "alt": "Mann Majethiya Curriculum Vitae (PDF)",
+      "kind": "pdf"
+    }
+  ],
+  "siteSettings": {
+    "siteName": "Mann Majethiya",
+    "tagline": "Multimedia Designer & Visual Storyteller.",
+    "logoAssetKey": null,
+    "faviconAssetKey": "favicon-dark",
+    "ogImageAssetKey": null,
+    "seoDefaults": {
+      "titleTemplate": "%s — Mann Majethiya",
+      "description": "Portfolio of Mann Majethiya: video editing, cinematography, graphic design, 3D art and motion design."
+    },
+    "socials": [
+      {
+        "label": "INSTAGRAM",
+        "url": "https://www.instagram.com/mann_mojito/",
+        "icon": "instagram"
+      },
+      {
+        "label": "LINKEDIN",
+        "url": "https://www.linkedin.com/in/mann-majethiya-787937220/",
+        "icon": "linkedin"
+      }
+    ],
+    "contactEmail": "mannmajethiyaworks@gmail.com",
+    "resumeAssetKey": "cv-pdf",
+    "resumeUrlFallback": "https://drive.google.com/uc?export=download&id=15yE4XaCLYsVAXQr0YqJwxEoLDecmpX1l",
+    "navHome": [
+      { "label": "ABOUT", "href": "#about", "external": false },
+      { "label": "SKILLS", "href": "#technical-skills", "external": false },
+      { "label": "CONTACT", "href": "#contact", "external": false }
+    ],
+    "navSubpages": [
+      { "label": "ABOUT", "href": "./#about", "external": false },
+      { "label": "WORK", "href": "./#disciplines", "external": false },
+      { "label": "CONTACT", "href": "./#contact", "external": false }
+    ],
+    "footer": {
+      "copyright": "© 2026 MANN MAJETHIYA",
+      "backToTopLabel": "BACK TO TOP ↑",
+      "backToTopHref": "#top",
+      "disciplineLabel": "MANN MAJETHIYA — PORTFOLIO",
+      "disciplineCta": {
+        "label": "ALL DISCIPLINES",
+        "href": "./#disciplines",
+        "external": false
+      }
+    }
+  },
+  "pages": [
+    {
+      "slug": "/",
+      "title": "Home",
+      "status": "published",
+      "seo": {
+        "title": "Mann Majethiya — Multimedia Designer & Creative Storyteller",
+        "description": "Portfolio of Mann Majethiya: video editing, cinematography, graphic design, 3D art and motion design.",
+        "ogAssetKey": null,
+        "noindex": false
+      },
+      "sortOrder": 0,
+      "sections": [
+        {
+          "type": "hero",
+          "sortOrder": 0,
+          "visible": true,
+          "anchor": "top",
+          "content": {
+            "greeting": "Hi, I’m",
+            "headline": "MANN MAJETHIYA",
+            "tagline": "Multimedia Designer & Visual Storyteller.",
+            "primaryCta": {
+              "label": "EXPLORE WORK →",
+              "href": "#disciplines",
+              "external": false
+            },
+            "scrollDown": {
+              "label": "Scroll down",
+              "href": "#about"
+            },
+            "eyebrow": "Portfolio — 2026",
+            "sideIndex": ["Video", "Graphic Design", "3D", "Motion"],
+            "media": {
+              "assetKey": "hero-portrait",
+              "alt": "Black-and-white portrait of Mann Majethiya holding a laptop"
+            }
+          }
+        },
+        {
+          "type": "about",
+          "sortOrder": 1,
+          "visible": true,
+          "anchor": "about",
+          "content": {
+            "sectionNumber": "(01)",
+            "label": "(01) — ABOUT",
+            "scriptTagline": "Creative direction, from first idea to final frame.",
+            "heading": "I DEVELOP VISUAL IDEAS FROM CONCEPT TO FINAL FRAME.",
+            "paragraphs": [
+              "I’m Mann, a creative and multimedia designer based in India, with over four years of experience across creative direction, motion graphics, commercial film, video production, 3D visualisation and experiential design. I take projects from concept through production and delivery, combining hands-on craft with production coordination.",
+              "My work spans the camera, edit, design and 3D visualisation. I keep the original idea in view at each stage, from the first concept to the finished piece."
+            ],
+            "portrait": {
+              "assetKey": "about-portrait",
+              "alt": "Mann Majethiya holding a camera gimbal, cut out against an orange circle"
+            }
+          }
+        },
+        {
+          "type": "disciplines",
+          "sortOrder": 2,
+          "visible": true,
+          "anchor": "disciplines",
+          "content": {
+            "sectionNumber": "(03)",
+            "label": "(03) — DISCIPLINES",
+            "heading": "ONE CRAFT. FOUR LENSES.",
+            "artwork": {
+              "assetKey": "disciplines-chrome-art",
+              "alt": "Abstract black chrome 3D render with an orange circle behind it"
+            }
+          }
+        },
+        {
+          "type": "selected-projects",
+          "sortOrder": 3,
+          "visible": true,
+          "anchor": "selected-projects",
+          "content": {
+            "sectionNumber": "(04)",
+            "label": "(04) — SELECTED PROJECTS",
+            "heading": "SELECTED PROJECTS",
+            "subtitle": "Selected work across 3D visualisation, experiential design, motion and film.",
+            "groups": [
+              { "key": "3d-experiential", "label": "3D & EXPERIENTIAL DESIGN" },
+              { "key": "motion-video", "label": "MOTION GRAPHICS & VIDEO PRODUCTION" }
+            ]
+          }
+        },
+        {
+          "type": "skills",
+          "sortOrder": 4,
+          "visible": true,
+          "anchor": "technical-skills",
+          "content": {
+            "sectionNumber": "(05)",
+            "label": "(05) — TECHNICAL SKILLS",
+            "heading": "TECHNICAL SKILLS",
+            "subtitle": "Software and generative AI tools I work with."
+          }
+        },
+        {
+          "type": "contact",
+          "sortOrder": 5,
+          "visible": true,
+          "anchor": "contact",
+          "content": {
+            "sectionNumber": "(06)",
+            "label": "(06) — CONTACT",
+            "scriptTagline": "Say hello",
+            "heading": "HAVE A PROJECT IN MIND?",
+            "stickyNote": "Get in touch about roles, collaborations or project enquiries.",
+            "email": "mannmajethiyaworks@gmail.com",
+            "socials": [
+              {
+                "label": "INSTAGRAM",
+                "url": "https://www.instagram.com/mann_mojito/",
+                "icon": "instagram"
+              },
+              {
+                "label": "LINKEDIN",
+                "url": "https://www.linkedin.com/in/mann-majethiya-787937220/",
+                "icon": "linkedin"
+              }
+            ],
+            "cv": {
+              "label": "Download my CV",
+              "meta": "PDF · Curriculum Vitae",
+              "assetKey": "cv-pdf",
+              "fallbackUrl": "https://drive.google.com/uc?export=download&id=15yE4XaCLYsVAXQr0YqJwxEoLDecmpX1l"
+            }
+          }
+        },
+        {
+          "type": "footer",
+          "sortOrder": 6,
+          "visible": true,
+          "anchor": null,
+          "content": {
+            "copyright": "© 2026 MANN MAJETHIYA",
+            "backToTopLabel": "BACK TO TOP ↑",
+            "backToTopHref": "#top",
+            "disciplineLabel": "MANN MAJETHIYA — PORTFOLIO",
+            "disciplineCta": {
+              "label": "ALL DISCIPLINES",
+              "href": "./#disciplines",
+              "external": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "disciplines": [
+    {
+      "slug": "video-editing",
+      "number": "01",
+      "title": "VIDEO EDITING",
+      "tagline": "Rhythm, pacing and story shaped frame by frame.",
+      "cardDescription": "Editing for campaigns, events and branded films.",
+      "cardAssetKey": null,
+      "intro": null,
+      "emptyState": null,
+      "seo": {
+        "title": "Video Editing — Mann Majethiya",
+        "description": "Rhythm, pacing and story shaped frame by frame."
+      },
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "slug": "graphic-design",
+      "number": "02",
+      "title": "GRAPHIC DESIGN",
+      "tagline": "Identity, typography and layout with a point of view.",
+      "cardDescription": "Brand identities, campaign graphics and layouts.",
+      "cardAssetKey": null,
+      "intro": null,
+      "emptyState": {
+        "text": "Curating. Explore Selected Projects or email mannmajethiyaworks@gmail.com.",
+        "href": "/#selected-projects"
+      },
+      "seo": {
+        "title": "Graphic Design — Mann Majethiya",
+        "description": "Identity, typography and layout with a point of view."
+      },
+      "sortOrder": 2,
+      "visible": true
+    },
+    {
+      "slug": "3d-art",
+      "number": "03",
+      "title": "3D ART",
+      "tagline": "Form, material and light built from nothing.",
+      "cardDescription": "3D visualisation for retail, events and brand activations.",
+      "cardAssetKey": null,
+      "intro": null,
+      "emptyState": {
+        "text": "Curating. Explore Selected Projects or email mannmajethiyaworks@gmail.com.",
+        "href": "/#selected-projects"
+      },
+      "seo": {
+        "title": "3D Art — Mann Majethiya",
+        "description": "Form, material and light built from nothing."
+      },
+      "sortOrder": 3,
+      "visible": true
+    },
+    {
+      "slug": "motion-design",
+      "number": "04",
+      "title": "MOTION DESIGN",
+      "tagline": "Type and image set in motion with intent.",
+      "cardDescription": "Motion graphics, compositing and animated visual treatments.",
+      "cardAssetKey": null,
+      "intro": null,
+      "emptyState": {
+        "text": "Curating. Explore Selected Projects or email mannmajethiyaworks@gmail.com.",
+        "href": "/#selected-projects"
+      },
+      "seo": {
+        "title": "Motion Design — Mann Majethiya",
+        "description": "Type and image set in motion with intent."
+      },
+      "sortOrder": 4,
+      "visible": true
+    }
+  ],
+  "projects": [
+    {
+      "slug": "hamleys-spider-man",
+      "title": "HAMLEYS × SPIDER-MAN",
+      "subtitle": "RETAIL EXPERIENCE ZONE",
+      "description": "Independently developed a 3D retail experience concept in Blender — spatial layout, modelling, materials, lighting and final visualisation — with technical dimensions and material specs prepared for fabrication.",
+      "brandOrClient": "HAMLEYS × SPIDER-MAN",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "FINAL RENDER",
+          "kind": "image",
+          "assetKey": "project-hamleys-final-render",
+          "aspect": "16:9"
+        },
+        {
+          "label": "BASE MODEL",
+          "kind": "image",
+          "assetKey": "project-hamleys-base-model",
+          "aspect": "16:9"
+        },
+        {
+          "label": "VIDEO",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/IS4hGM8rNZ8",
+          "aspect": "16:9"
+        }
+      ],
+      "homeGroup": "3d-experiential",
+      "homeOrder": 1,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "panna-football-activation",
+      "title": "PANNA FOOTBALL ACTIVATION",
+      "subtitle": "MAX PROTEIN × ROYAL ENFIELD GRRR",
+      "description": "Conceptualised and modelled the Panna football arena and branded activation stall in Blender. Prepared measurement documentation, coordinated with the fabrication team and edited the event aftermovie.",
+      "brandOrClient": "MAX PROTEIN × ROYAL ENFIELD GRRR",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "FINAL RENDER",
+          "kind": "image",
+          "assetKey": "project-panna-final-render",
+          "aspect": "16:9"
+        },
+        {
+          "label": "BASE MODEL",
+          "kind": "image",
+          "assetKey": "project-panna-base-model",
+          "aspect": "16:9"
+        },
+        {
+          "label": "VIDEO",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/1OFj267SULQ",
+          "aspect": "16:9"
+        }
+      ],
+      "homeGroup": "3d-experiential",
+      "homeOrder": 2,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "dirt-bike-event-stall",
+      "title": "DIRT BIKE EVENT STALL",
+      "subtitle": "MAX PROTEIN — GUJARAT",
+      "description": "Developed the 3D stall concept and visualisation, prepared technical specifications and coordinated directly with fabricators. Oversaw execution remotely; the activation was completed in December 2025.",
+      "brandOrClient": "MAX PROTEIN — GUJARAT",
+      "roleNote": null,
+      "statusNote": "the activation was completed in December 2025",
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "FINAL RENDER",
+          "kind": "image",
+          "assetKey": "project-dirtbike-final-render",
+          "aspect": "16:9"
+        },
+        {
+          "label": "BASE MODEL",
+          "kind": "image",
+          "assetKey": "project-dirtbike-base-model",
+          "aspect": "16:9"
+        },
+        {
+          "label": "REAL STALL",
+          "kind": "image",
+          "assetKey": "project-dirtbike-real-stall",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": "3d-experiential",
+      "homeOrder": 3,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "retail-experience-concept-souled-store",
+      "title": "RETAIL EXPERIENCE CONCEPT",
+      "subtitle": "THE SOULED STORE",
+      "description": "Developed the creative direction, spatial concept and 3D visualisation for a proposed retail experience, with fixture layouts, measurements and design documentation.",
+      "brandOrClient": "THE SOULED STORE",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "FINAL RENDER",
+          "kind": "image",
+          "assetKey": "project-souled-final-render",
+          "aspect": "16:9"
+        },
+        {
+          "label": "BASE MODEL",
+          "kind": "image",
+          "assetKey": "project-souled-base-model",
+          "aspect": "16:9"
+        }
+      ],
+      "homeGroup": "3d-experiential",
+      "homeOrder": 4,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "sabali-sab-ka-katega",
+      "title": "SABALI — SAB KA KATEGA",
+      "subtitle": "MUSIC-VIDEO REIMAGINING",
+      "description": "Reimagined original location-shot music-video footage through an experimental visual treatment of layered effects, transitions and stylised image processing.",
+      "brandOrClient": "SABALI",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/KTSt9At2ezs",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": "motion-video",
+      "homeOrder": 5,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "sabali-flaws",
+      "title": "SABALI — FLAWS",
+      "subtitle": "EXPERIMENTAL MOTION GRAPHICS VIDEO",
+      "description": "Developed and executed the creative direction for an experimental music video, combining Photoshop-built compositions, green-screen footage, cut-out elements, graphic treatments and After Effects animation.",
+      "brandOrClient": "SABALI",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/Z7dD0iLAIpI",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": "motion-video",
+      "homeOrder": 6,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "nutritionist-video-campaign",
+      "title": "NUTRITIONIST VIDEO CAMPAIGN",
+      "subtitle": "MAX PROTEIN",
+      "description": "Produced motion graphics and visual assets for approximately 10 social videos — green-screen keying, compositing, footage editing and final assembly in After Effects and Premiere Pro.",
+      "brandOrClient": "MAX PROTEIN",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "VIDEO 01",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/SkQrWiM2T1Q",
+          "aspect": "9:16"
+        },
+        {
+          "label": "VIDEO 02",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/5pvOFocoTU0",
+          "aspect": "9:16"
+        },
+        {
+          "label": "VIDEO 03",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/AuBiMF-tgSQ",
+          "aspect": "9:16"
+        },
+        {
+          "label": "VIDEO 04",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/KpfBNxmVKV8",
+          "aspect": "9:16"
+        },
+        {
+          "label": "VIDEO 05",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/jUIhR_7uhKg",
+          "aspect": "9:16"
+        },
+        {
+          "label": "VIDEO 06",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/F-a02LOrr20",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": "motion-video",
+      "homeOrder": 7,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "vroom-drag-meet-13th-edition",
+      "title": "VROOM DRAG MEET",
+      "subtitle": "13TH EDITION",
+      "description": "Shot event footage as part of a four-person camera team, delivered same-day recap videos for both event days, then edited the final aftermovie with colour grading, sound design and music selection.",
+      "brandOrClient": null,
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "DAY 1",
+          "kind": "youtube",
+          "youtubeUrl": "https://youtube.com/shorts/dgB_AVYaHxc",
+          "aspect": "9:16"
+        },
+        {
+          "label": "DAY 2",
+          "kind": "youtube",
+          "youtubeUrl": "https://youtube.com/shorts/QSmHThbfpQk",
+          "aspect": "9:16"
+        },
+        {
+          "label": "AFTER MOVIE",
+          "kind": "youtube",
+          "youtubeUrl": "https://youtube.com/shorts/ND3uls0-fWQ",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": "motion-video",
+      "homeOrder": 8,
+      "featured": true,
+      "disciplineSlugs": []
+    },
+    {
+      "slug": "vikram-montrose-aftermovie",
+      "title": "Vikram Montrose Aftermovie",
+      "subtitle": null,
+      "description": "Shot and edited as part of a two-person camera crew. I handled editing and camera operation, while the second crew member covered camera operation and aerial footage.",
+      "brandOrClient": null,
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/SX2irygSRkQ",
+          "aspect": "16:9"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 1 }]
+    },
+    {
+      "slug": "mithoon-concert-aftermovie",
+      "title": "Mithoon Concert Aftermovie",
+      "subtitle": null,
+      "description": "Captured and edited with a two-person camera crew. I took care of the edit and on-ground camera work, working alongside a dedicated drone and camera operator.",
+      "brandOrClient": null,
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/4AN77Bj3pAc",
+          "aspect": "16:9"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 2 }]
+    },
+    {
+      "slug": "studio-music-video",
+      "title": "Studio Music Video",
+      "subtitle": null,
+      "description": "A studio-produced music video planned and executed by me and my team. I led the shot design and lighting setup, then edited the footage with the final edit in mind from the start.",
+      "brandOrClient": null,
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/JzVSaZmD7-8",
+          "aspect": "16:9"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 3 }]
+    },
+    {
+      "slug": "sabali-fc-road",
+      "title": "Sabali — FC Road",
+      "subtitle": null,
+      "description": "A morning shoot on Pune’s FC Road, planned and executed to make the most of the quieter streets. My team and I handled the production from planning through filming and the final edit.",
+      "brandOrClient": "SABALI",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/0gjGAztmmRs",
+          "aspect": "16:9"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 4 }]
+    },
+    {
+      "slug": "creative-work-profile",
+      "title": "Creative Work Profile",
+      "subtitle": null,
+      "description": "A work profile film bringing together selected projects and creative work across disciplines.",
+      "brandOrClient": null,
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/LqO2wAx1Yyc",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 5 }]
+    },
+    {
+      "slug": "navam-event-hype-reel",
+      "title": "NAVAM — Event Hype Reel",
+      "subtitle": null,
+      "description": "A promotional hype reel created to build anticipation and drive ticket bookings for NAVAM. The video ran as an ad, and the majority of ticket bookings came through its “Book Now” button.",
+      "brandOrClient": "NAVAM",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/36WAEd-o8DU",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 6 }]
+    },
+    {
+      "slug": "max-protein-yoga-day",
+      "title": "Max Protein — Yoga Day",
+      "subtitle": null,
+      "description": "A Yoga Day promotional film for Max Protein. I planned and directed the concept and production, then edited the final video.",
+      "brandOrClient": "Max Protein",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/4pn6WkVILPk",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 7 }]
+    },
+    {
+      "slug": "fathers-day-film",
+      "title": "Father’s Day Film",
+      "subtitle": null,
+      "description": "A Father’s Day film that I planned, directed, shot and edited, taking the project from the initial concept through to the final cut.",
+      "brandOrClient": null,
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/u89xW5OJZe4",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 8 }]
+    },
+    {
+      "slug": "nutralite-kids-expo-event-highlight",
+      "title": "Nutralite — Kids Expo Event Highlight",
+      "subtitle": null,
+      "description": "An event highlight film for Nutralite’s Kids Expo. I handled the shoot and edit, capturing the event and shaping the footage into a recap.",
+      "brandOrClient": "Nutralite",
+      "roleNote": null,
+      "statusNote": null,
+      "specs": [],
+      "mediaTabs": [
+        {
+          "label": "PREVIEW",
+          "kind": "youtube",
+          "youtubeUrl": "https://www.youtube.com/embed/vA_8vHSdMDc",
+          "aspect": "9:16"
+        }
+      ],
+      "homeGroup": null,
+      "homeOrder": null,
+      "featured": false,
+      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 9 }]
+    }
+  ],
+  "skillGroups": [
+    {
+      "number": "01",
+      "title": "DESIGN & IMAGE EDITING",
+      "subtitle": null,
+      "display": "bars",
+      "sortOrder": 1,
+      "visible": true,
+      "skills": [
+        {
+          "name": "ADOBE PHOTOSHOP",
+          "level": 88,
+          "iconAssetKey": null,
+          "sortOrder": 1,
+          "visible": true
+        },
+        {
+          "name": "ADOBE ILLUSTRATOR",
+          "level": 83,
+          "iconAssetKey": null,
+          "sortOrder": 2,
+          "visible": true
+        },
+        {
+          "name": "ADOBE LIGHTROOM",
+          "level": 79,
+          "iconAssetKey": null,
+          "sortOrder": 3,
+          "visible": true
+        },
+        {
+          "name": "ADOBE INDESIGN",
+          "level": 69,
+          "iconAssetKey": null,
+          "sortOrder": 4,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "MOTION & VIDEO",
+      "subtitle": null,
+      "display": "bars",
+      "sortOrder": 2,
+      "visible": true,
+      "skills": [
+        {
+          "name": "ADOBE PREMIERE PRO",
+          "level": 88,
+          "iconAssetKey": null,
+          "sortOrder": 1,
+          "visible": true
+        },
+        {
+          "name": "ADOBE AFTER EFFECTS",
+          "level": 79,
+          "iconAssetKey": null,
+          "sortOrder": 2,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "3D VISUALISATION",
+      "subtitle": null,
+      "display": "bars",
+      "sortOrder": 3,
+      "visible": true,
+      "skills": [
+        { "name": "BLENDER 3D", "level": 75, "iconAssetKey": null, "sortOrder": 1, "visible": true }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "GENERATIVE AI & CREATIVE WORKFLOW",
+      "subtitle": "Generative AI for visual exploration, concept development, creative direction and production-ready asset creation — plus Claude for research, ideation and creative problem-solving.",
+      "display": "chips",
+      "sortOrder": 4,
+      "visible": true,
+      "skills": [
+        {
+          "name": "PROMPT ENGINEERING",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 1,
+          "visible": true
+        },
+        {
+          "name": "NANO BANANA",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 2,
+          "visible": true
+        },
+        {
+          "name": "GPT IMAGE",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 3,
+          "visible": true
+        },
+        {
+          "name": "SEEDREAM",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 4,
+          "visible": true
+        },
+        { "name": "KLING", "level": null, "iconAssetKey": null, "sortOrder": 5, "visible": true },
+        {
+          "name": "SEEDANCE",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 6,
+          "visible": true
+        },
+        { "name": "MINIMAX", "level": null, "iconAssetKey": null, "sortOrder": 7, "visible": true },
+        { "name": "FLUX", "level": null, "iconAssetKey": null, "sortOrder": 8, "visible": true },
+        { "name": "CLAUDE", "level": null, "iconAssetKey": null, "sortOrder": 9, "visible": true }
+      ]
+    }
+  ]
+}

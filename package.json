@@ -17,18 +17,23 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/db/seed/seed.ts",
+    "db:verify": "tsx src/db/seed/verify.ts",
     "db:studio": "drizzle-kit studio",
     "admin:create": "tsx scripts/admin-create.ts",
     "admin:reset-password": "tsx scripts/admin-reset-password.ts"
   },
   "dependencies": {
+    "@neon/config": "^1.18.1",
+    "@neon/env": "^2.1.30",
     "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^3.0.0",
     "drizzle-orm": "^0.45.4",
     "motion": "^15.0.3",
     "next": "^16.5.3",
     "next-auth": "5.0.0-beta.32",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { Container } from '@/components/ui/Container';
@@ -69,7 +70,15 @@ interface StyleguidePageProps {
   searchParams: Promise<{ embed?: string }>;
 }
 
-export default async function StyleguidePage({ searchParams }: StyleguidePageProps) {
+export default function StyleguidePage({ searchParams }: StyleguidePageProps) {
+  return (
+    <Suspense fallback={<div className="bg-ink min-h-screen" />}>
+      <StyleguideContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function StyleguideContent({ searchParams }: StyleguidePageProps) {
   const params = await searchParams;
 
   if (params.embed !== '1') {
