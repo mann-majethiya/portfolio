@@ -1,2 +1,137 @@
 @import 'tailwindcss';
 @import './tokens.css';
+
+/* Public site theme scope — applied on (site)/layout.tsx so /admin stays neutral */
+.site-theme {
+  --font-display: var(--font-anton), 'Anton Placeholder', Arial, sans-serif;
+  --font-mono-site: var(--font-ibm-plex-mono), monospace;
+  --font-script: var(--font-caveat), cursive;
+  --font-cv: var(--font-inter), sans-serif;
+
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-mono-site);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.site-focus-ring:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Type utility classes bound strictly to token variables */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-size);
+  line-height: var(--text-display-lh);
+  letter-spacing: var(--text-display-ls);
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-section-size);
+  line-height: var(--text-section-lh);
+}
+
+.type-group {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-group-size);
+  line-height: var(--text-group-lh);
+}
+
+.type-card {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-card-size);
+  line-height: var(--text-card-lh);
+}
+
+.type-video-card {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-video-card-size);
+  line-height: var(--text-video-card-lh);
+}
+
+.type-logo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-logo-size);
+  line-height: var(--text-logo-lh);
+}
+
+.type-tagline {
+  font-family: var(--font-mono-site);
+  font-weight: 400;
+  font-size: var(--text-tagline-size);
+  line-height: var(--text-tagline-lh);
+  letter-spacing: var(--text-tagline-ls);
+}
+
+.type-script {
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: var(--text-script-size);
+  line-height: var(--text-script-lh);
+}
+
+.type-body {
+  font-family: var(--font-mono-site);
+  font-weight: 400;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+}
+
+.type-ui {
+  font-family: var(--font-mono-site);
+  font-weight: 500;
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-lh);
+  letter-spacing: var(--text-ui-ls);
+  text-transform: uppercase;
+}
+
+.type-arrow {
+  font-family: var(--font-mono-site);
+  font-weight: 400;
+  font-size: var(--text-arrow-size);
+  line-height: var(--text-arrow-lh);
+  letter-spacing: var(--text-arrow-ls);
+}
+
+.type-cv {
+  font-family: var(--font-cv);
+  font-weight: 600;
+  font-size: var(--text-cv-size);
+  line-height: var(--text-cv-lh);
+  letter-spacing: var(--text-cv-ls);
+}
+
+.type-cv-arrow {
+  font-family: var(--font-cv);
+  font-weight: 500;
+  font-size: var(--text-cv-arrow-size);
+  line-height: var(--text-cv-arrow-lh);
+  letter-spacing: var(--text-cv-arrow-ls);
+}
+
+.type-meta {
+  font-family: var(--font-mono-site);
+  font-weight: 400;
+  font-size: var(--text-meta-size);
+  line-height: var(--text-meta-lh);
+  letter-spacing: var(--text-meta-ls);
+}
+
+.site-nav-hover {
+  transition: opacity var(--dur-nav-hover) linear;
+}
+
+.site-nav-hover:hover {
+  opacity: var(--opacity-nav-hover);
+}

@@ -1,1 +1,272 @@
-/* Design tokens from Framer will be defined here in Phase 1. */
+/*
+ * Design tokens extracted from live Framer site (see design/tokens.md).
+ * Public site theme only — scoped under `.site-theme` in (site)/layout.tsx so /admin stays neutral.
+ */
+
+:root {
+  /* Semantic palette */
+  --color-ink: #0c0c0c;
+  --color-paper: #ece8e0;
+  --color-cream: #e9e4da;
+  --color-accent: #f04a1e;
+  --color-accent-deep: #b8340f;
+  --color-muted: #8f8a80;
+  --color-dim: #5a564f;
+  --color-polaroid: #f7f4ee;
+  --color-tape: rgba(214, 203, 176, 0.85);
+  --color-nav-surface: rgba(12, 12, 12, 0.78);
+
+  /* Alpha inks & surfaces */
+  --color-ink-70: rgba(12, 12, 12, 0.7);
+  --color-cream-70: rgba(233, 228, 218, 0.7);
+  --color-cream-68: rgba(233, 228, 218, 0.68);
+  --color-surface-tab-active: rgba(233, 228, 218, 0.1);
+  --color-surface-tab-inactive: rgba(233, 228, 218, 0.04);
+  --color-surface-dot-muted: rgba(233, 228, 218, 0.3);
+  --color-surface-bar-track: rgba(12, 12, 12, 0.12);
+
+  /* Rules & hairline borders (1px CSS intent; Framer scaled 0.8px on 1.25x DPR) */
+  --color-rule-light-about: rgba(12, 12, 12, 0.2);
+  --color-rule-light: rgba(12, 12, 12, 0.22);
+  --color-rule-dark: rgba(233, 228, 218, 0.18);
+  --color-border-greeting: rgba(233, 228, 218, 0.35);
+  --color-border-scroll-arrow: rgba(233, 228, 218, 0.5);
+  --color-border-preview: rgba(233, 228, 218, 0.18);
+  --color-border-tab-active: rgba(240, 74, 30, 0.85);
+  --color-border-tab-inactive: rgba(233, 228, 218, 0.18);
+  --color-border-chip: rgba(12, 12, 12, 0.35);
+  --color-border-outline-pill: #e9e4da;
+  --color-border-button-accent: #f04a1e;
+
+  /* Effects, radii & shadows */
+  --blur-nav: 14px;
+  --shadow-subtle:
+    0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --radius-btn: 2px;
+  --radius-frame: 4px;
+  --radius-sm: 8px;
+  --radius-md: 15px;
+  --radius-pill: 999px;
+
+  /* Layout dimensions */
+  --container-max: 1328px;
+  --pad-x-mobile: 20px;
+  --pad-x-tablet: 40px;
+  --pad-x-tablet-tight: 28px;
+  --pad-x-desktop: 56px;
+
+  /* Section vertical rhythm */
+  --space-section-y-mobile: 72px;
+  --space-section-y-tablet: 96px;
+  --space-section-y-desktop: 140px;
+  --space-footer-y-mobile: 32px;
+  --space-footer-y-tablet: 40px;
+  --space-footer-y-desktop: 48px;
+
+  /* Hero heights */
+  --hero-h-mobile: 880px;
+  --hero-h-tablet: 780px;
+  --hero-h-desktop: 900px;
+
+  /* Component dimensions */
+  --size-nav-logo: 44px;
+  --size-status-dot: 10px;
+  --size-window-dot: 8px;
+  --size-window-bar-h: 40px;
+  --size-scroll-circle: 38px;
+  --size-skill-icon: 44px;
+  --size-skill-track-w: 190px;
+  --size-skill-track-h: 6px;
+
+  /* Decorative tilts */
+  --rotate-scrap: -3deg;
+  --rotate-polaroid: -2deg;
+  --rotate-tape: -4deg;
+  --rotate-greeting: -4deg;
+  --rotate-sticky: 4deg;
+
+  /* Font stacks are declared on .site-theme in globals.css so they resolve against
+     next/font/google variables attached inside (site)/layout.tsx (keeping /admin neutral). */
+
+  /* Type scale — defaults are mobile (<=809.98px) */
+  --text-display-size: 76px;
+  --text-display-lh: 66.88px;
+  --text-display-ls: -0.38px;
+
+  --text-section-size: 56px;
+  --text-section-lh: 51.52px;
+
+  --text-group-size: 36px;
+  --text-group-lh: 36px;
+
+  --text-card-size: 34px;
+  --text-card-lh: 34px;
+
+  --text-video-card-size: 30px;
+  --text-video-card-lh: 31.5px;
+
+  --text-logo-size: 22px;
+  --text-logo-lh: 22px;
+
+  --text-tagline-size: 17px;
+  --text-tagline-lh: 25.5px;
+  --text-tagline-ls: -0.17px;
+
+  --text-script-size: 34px;
+  --text-script-lh: 34px;
+
+  --text-body-size: 16px;
+  --text-body-lh: 27.2px;
+
+  --text-ui-size: 13px;
+  --text-ui-lh: 18.2px;
+  --text-ui-ls: 1.82px;
+
+  --text-arrow-size: 20px;
+  --text-arrow-lh: 30px;
+  --text-arrow-ls: -0.2px;
+
+  --text-cv-size: 22px;
+  --text-cv-lh: 26.4px;
+  --text-cv-ls: -0.44px;
+
+  --text-cv-arrow-size: 26px;
+  --text-cv-arrow-lh: 26px;
+  --text-cv-arrow-ls: 3.64px;
+
+  --text-meta-size: 12px;
+  --text-meta-lh: 16.8px;
+  --text-meta-ls: 0.24px;
+
+  /* Spacing aliases used by base primitives */
+  --pad-x: var(--pad-x-mobile);
+  --space-section-y: var(--space-section-y-mobile);
+  --space-footer-y: var(--space-footer-y-mobile);
+
+  /* Motion timings & curves (rAF-sampled from live Framer site) */
+  --ease-appear: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-nav-hover: 0.2s;
+  --dur-row-hover: 0.3s;
+  --dur-reveal-settle: 0.85s;
+  --dur-hero-text: 0.9s;
+  --dur-hero-slab: 1s;
+  --dur-hero-index: 1s;
+  --dur-hero-media: 1.2s;
+  --opacity-nav-hover: 0.55;
+  --shift-row-hover: 16px;
+}
+
+/* Tablet (810px–1199.98px for type; 810px–1377.98px for Home layout) */
+@media (min-width: 810px) {
+  :root {
+    --pad-x: var(--pad-x-tablet);
+    --space-section-y: var(--space-section-y-tablet);
+    --space-footer-y: var(--space-footer-y-tablet);
+
+    --text-display-size: 150px;
+    --text-display-lh: 132px;
+    --text-display-ls: -0.75px;
+
+    --text-section-size: 92px;
+    --text-section-lh: 84.64px;
+
+    --text-group-size: 56px;
+    --text-group-lh: 56px;
+
+    --text-card-size: 42px;
+    --text-card-lh: 42px;
+
+    --text-video-card-size: 32px;
+    --text-video-card-lh: 33.6px;
+
+    --text-tagline-size: 18px;
+    --text-tagline-lh: 27px;
+    --text-tagline-ls: -0.18px;
+  }
+}
+
+/* Component typography desktop tier (>= 1200px) & discipline page desktop */
+@media (min-width: 1200px) {
+  :root {
+    --text-display-size: 190px;
+    --text-display-lh: 167.2px;
+    --text-display-ls: -0.95px;
+
+    --text-section-size: 120px;
+    --text-section-lh: 110.4px;
+
+    --text-group-size: 76px;
+    --text-group-lh: 76px;
+
+    --text-card-size: 52px;
+    --text-card-lh: 52px;
+
+    --text-video-card-size: 40px;
+    --text-video-card-lh: 42px;
+
+    --text-tagline-size: 20px;
+    --text-tagline-lh: 30px;
+    --text-tagline-ls: -0.2px;
+  }
+}
+
+/* Home layout desktop tier (>= 1378px) */
+@media (min-width: 1378px) {
+  :root {
+    --pad-x: var(--pad-x-desktop);
+    --space-section-y: var(--space-section-y-desktop);
+    --space-footer-y: var(--space-footer-y-desktop);
+  }
+}
+
+@theme inline {
+  /* Breakpoints matching Framer exactly */
+  --breakpoint-tablet: 810px;
+  --breakpoint-type-desktop: 1200px;
+  --breakpoint-layout-desktop: 1378px;
+
+  /* Colors */
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-cream: var(--color-cream);
+  --color-accent: var(--color-accent);
+  --color-accent-deep: var(--color-accent-deep);
+  --color-muted: var(--color-muted);
+  --color-dim: var(--color-dim);
+  --color-polaroid: var(--color-polaroid);
+  --color-tape: var(--color-tape);
+  --color-nav-surface: var(--color-nav-surface);
+  --color-ink-70: var(--color-ink-70);
+  --color-cream-70: var(--color-cream-70);
+  --color-cream-68: var(--color-cream-68);
+  --color-tab-active: var(--color-surface-tab-active);
+  --color-tab-inactive: var(--color-surface-tab-inactive);
+  --color-dot-muted: var(--color-surface-dot-muted);
+  --color-bar-track: var(--color-surface-bar-track);
+  --color-rule-light-about: var(--color-rule-light-about);
+  --color-rule-light: var(--color-rule-light);
+  --color-rule-dark: var(--color-rule-dark);
+  --color-border-greeting: var(--color-border-greeting);
+  --color-border-scroll-arrow: var(--color-border-scroll-arrow);
+  --color-border-preview: var(--color-border-preview);
+  --color-border-tab-active: var(--color-border-tab-active);
+  --color-border-tab-inactive: var(--color-border-tab-inactive);
+  --color-border-chip: var(--color-border-chip);
+
+  /* Fonts */
+  --font-display: var(--font-display);
+  --font-mono-site: var(--font-mono-site);
+  --font-script: var(--font-script);
+  --font-cv: var(--font-cv);
+
+  /* Radii */
+  --radius-btn: var(--radius-btn);
+  --radius-frame: var(--radius-frame);
+  --radius-pill: var(--radius-pill);
+
+  /* Shadows */
+  --shadow-subtle: var(--shadow-subtle);
+
+  /* Max width */
+  --container-site: var(--container-max);
+}

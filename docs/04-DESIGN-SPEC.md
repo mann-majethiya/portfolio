@@ -78,13 +78,21 @@ Font source: Google Fonts / custom file (place in `design/assets/fonts/`).
 ### Motion
 | Name | Duration | Easing | Notes |
 |---|---|---|---|
-| Reveal on scroll | | | distance, opacity, stagger |
-| Hover (buttons) | | | |
-| Hover (cards) | | | |
-| Page load | | | sequence order |
-| Marquee | | | speed, direction, pause on hover |
-| Smooth scroll | | | on/off |
-| Custom cursor | | | on/off, behavior |
+| Reveal on scroll | `~0.85s` settle | Critically damped spring (`stiffness: 175, damping: 28, mass: 1`, `bounce: 0`) | `opacity: 0, translateY(48px) → 1, 0`; fires **once** (`viewport={{ once: true }}`); no stagger between `About Top` and `About Main` |
+| Hover (buttons) | — | — | Live `Button / Explore` has zero `:hover` visual change (see `docs/BACKLOG.md`) |
+| Hover (discipline rows) | `~0.3s` (`291ms` measured) | Underdamped spring (`stiffness: 400, damping: 30, mass: 1`, ~10% undershoot on exit) | Whole row shifts `translateX(16px)`; no color/bg change |
+| Hover (nav links) | `~0.2s` (`198ms` measured) | Tween | `opacity: 1 → 0.55`; color unchanged |
+| Page load | `0.9s`–`1.2s` (`delay: 0s`–`0.7s`) | Tween `[0.22, 1, 0.36, 1]` | Hero Slab (`y: -60`), Greeting (`y: 24`, `0.05s`), Hero Media (`x: 40`, `0.1s`), H1 (`y: 40`, `0.15s`), Tagline (`y: 24`, `0.35s`), Explore CTA (`y: 24`, `0.45s`), Side Index (fade, `0.7s`) |
+| Marquee | off | — | None on live site |
+| Smooth scroll | off | — | `scroll-behavior: auto`; no Lenis/Locomotive/GSAP |
+| Custom cursor | off | — | `cursor: auto`; none on live site |
+
+> **Approved deviations from live Framer site:**
+> - `1px` CSS hairline borders (measured `0.8px` on 1.25× display scaling).
+> - Normal wrapping on the Hero tagline at `390px` (fixes live-site `white-space: pre` clipping).
+> - Omit empty `<br>` `H2` in Disciplines section (use spacing/margin instead).
+> - Omit `"Made in Framer"` badge and Framer editor widget (`Edit Content` pill).
+> - Visible `:focus-visible` focus rings on all interactive buttons and links.
 
 ## 4. Section inventory (one block per section, in page order)
 Copy this block for each section.
