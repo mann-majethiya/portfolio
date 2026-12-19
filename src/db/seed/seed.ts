@@ -139,7 +139,8 @@ async function main() {
         throw new Error(`HTTP ${response.status} ${response.statusText}`);
       }
 
-      const contentType = response.headers.get('content-type') ?? 'application/octet-stream';
+      const rawContentType = response.headers.get('content-type') ?? 'application/octet-stream';
+      const contentType = asset.kind === 'pdf' ? 'application/pdf' : rawContentType;
       const buffer = Buffer.from(await response.arrayBuffer());
       const finalExt = getExtFromMimeOrFilename(contentType, asset.filename);
       const finalPathname = `seed/${asset.key}.${finalExt}`;

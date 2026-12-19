@@ -1,8 +1,80 @@
-export default function HomePage() {
+import type { ComponentType } from 'react';
+import { NavPill } from '@/components/site/NavPill';
+import { getMediaMapByIds } from '@/db/queries/media';
+import { getPublishedPageBySlug } from '@/db/queries/pages';
+import { getSiteSettings } from '@/db/queries/site';
+import { sectionRegistry, type SectionRendererProps } from '@/sections/registry';
+
+function collectMediaIdsFromUnknown(value: unknown, out: string[]): void {
+  if (!value || typeof value !== 'object') return;
+  if (Array.isArray(value)) {
+    for (const item of value) collectMediaIdsFromUnknown(item, out);
+    return;
+  }
+  const record = value as Record<string, unknown>;
+  if (typeof record.mediaId === 'string') {
+    out.push(record.mediaId);
+  }
+  for (const nested of Object.values(record)) {
+    collectMediaIdsFromUnknown(nested, out);
+  }
+}
+
+export default async function HomePage() {
+  const [pageData, settings] = await Promise.all([getPublishedPageBySlug('/'), getSiteSettings()]);
+
+  const mediaIds: string[] = [];
+  if (pageData) {
+    for (const section of pageData.sections) {
+      collectMediaIdsFromUnknown(section.content, mediaIds);
+    }
+  }
+  const resolvedMedia = await getMediaMapByIds(mediaIds);
+
+  const navItems = (settings?.navHome ?? []).map((item) => ({
+    label: item.label,
+    href: item.href,
+  }));
+  const logoInitial = settings?.siteName?.trim()?.[0];
+  const logoText = logoInitial ? `${logoInitial.toUpperCase()}.` : '';
+
   return (
-    <main>
-      <h1>Portfolio Scaffold</h1>
-      <p>Phase 0 complete. Site sections will be built in upcoming phases.</p>
-    </main>
+    <>
+      {navItems.length > 0 ? (
+        <header className="tablet:px-[var(--pad-x-tablet-tight)] tablet:py-5 layout-desktop:px-[var(--pad-x-desktop)] layout-desktop:py-6 pointer-events-none fixed top-0 right-0 left-0 z-50 px-[var(--pad-x-mobile)] py-[14px]">
+          <div className="pointer-events-auto">
+            <NavPill logoText={logoText} logoHref="#top" items={navItems} />
+          </div>
+        </header>
+      ) : null}
+
+      <main>
+        {pageData?.sections.map((section) => {
+          const entry = sectionRegistry[section.type];
+          const Renderer =
+            'Renderer' in entry
+              ? (entry.Renderer as ComponentType<SectionRendererProps<unknown>> | undefined)
+              : undefined;
+
+          if (!Renderer) {
+            if (process.env.NODE_ENV === 'development') {
+              console.warn(
+                `[sections] No Renderer registered yet for "${section.type}" — skipped.`,
+              );
+            }
+            return null;
+          }
+
+          return (
+            <Renderer
+              key={section.id}
+              content={section.content}
+              anchor={section.anchor}
+              resolvedMedia={resolvedMedia}
+            />
+          );
+        })}
+      </main>
+    </>
   );
 }

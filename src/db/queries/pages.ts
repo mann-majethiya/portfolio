@@ -43,17 +43,21 @@ export async function getPublishedPageBySlug(slug: string): Promise<PublishedPag
   const parsed: ParsedSection[] = [];
   for (const row of rows) {
     if (!isSectionType(row.type)) {
-      console.warn(`[sections] Unknown section type "${row.type}" on page "${slug}" — skipped.`);
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(`[sections] Unknown section type "${row.type}" on page "${slug}" — skipped.`);
+      }
       continue;
     }
 
     const entry = sectionRegistry[row.type];
     const result = entry.schema.safeParse(row.content);
     if (!result.success) {
-      console.warn(
-        `[sections] Invalid content for section "${row.type}" (${row.id}) on page "${slug}" — skipped.`,
-        result.error.issues,
-      );
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          `[sections] Invalid content for section "${row.type}" (${row.id}) on page "${slug}" — skipped.`,
+          result.error.issues,
+        );
+      }
       continue;
     }
 
