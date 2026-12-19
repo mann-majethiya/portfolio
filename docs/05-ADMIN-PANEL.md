@@ -1,0 +1,89 @@
+# 05 — Admin Panel Spec
+
+Route prefix: `/admin`. Built for one owner, non-technical, on desktop and phone.
+
+## 1. Navigation (sidebar)
+Dashboard · Pages · Disciplines · Projects · Skills · Media · Settings  (+ Messages, only if the contact form is enabled)
+
+## 2. Screens
+
+### Dashboard
+- Counts: published projects, drafts, unread messages.
+- Quick actions: New project, Edit home page, Upload media.
+- Last 5 edits.
+- "View live site" button.
+
+### Pages
+- List of pages with status, last edited, "Edit" and "Preview".
+- **Page editor:** vertical list of sections with drag handle, type label, visible toggle, duplicate, delete, "Edit" (opens side drawer with that section's form).
+- "+ Add section" opens a picker of every registered type with a short description and thumbnail.
+- SEO tab per page (title, description, OG image, noindex).
+- Save as draft / Publish / Unpublish; "Preview" opens unpublished render.
+- "+ New page" with slug validation (unique, URL-safe, not reserved).
+
+### Collections (Disciplines, Projects, Skills)
+- Table or card list with search, status filter, drag-to-reorder (where order matters).
+- Create/Edit form generated from the entity schema; image fields open the media picker.
+- **Projects** additionally: a **media-tab builder** (add tabs, each an image upload, YouTube URL with auto-thumbnail, or video; label each tab, e.g. "Final Render", "Base Model", "Day 1"), a specs list (label/value rows), brand/client, status note, discipline checkboxes with per-discipline ordering, and a home-page group selector.
+- **Disciplines** additionally: editable slug (warn that changing it changes the URL), tagline, intro line, and an empty-state message for when no projects are assigned yet.
+- Bulk actions: publish, unpublish, delete.
+
+### Media library
+- Grid with search, filter by type, upload (drag and drop, multi-file, progress).
+- Detail drawer: preview, filename, alt text (required for images), dimensions, size, "used in" list.
+- Replace file keeping the same record; delete blocked if in use.
+
+### Messages (optional)
+- Inbox list with unread badge; detail view; mark read/archive/delete; export CSV; reply-to via `mailto:`.
+
+### Settings
+- Site identity (name, tagline, logo, favicon, OG image)
+- Navigation builder (reorderable links, external flag, CTA flag)
+- Footer content and links
+- Social links
+- SEO defaults
+- Theme overrides (accent color picker with contrast check)
+- Analytics ids
+- Account: shows signed-in email, change password, sign out.
+
+## 3. UX requirements
+- Every form: inline validation from Zod, disabled submit while saving, success/error toast, unsaved-changes warning.
+- Autosave draft of long text fields to localStorage to prevent loss.
+- Confirm dialogs on destructive actions, with names of what will be deleted.
+- Empty states with a clear primary action.
+- Works on a phone: sidebar collapses to a menu, forms single column.
+- Admin UI is visually neutral (it does **not** use the public site's theme) so it stays readable.
+
+## 4. Reordering
+Use dnd-kit with keyboard support. On drop, optimistically update UI, call `reorder*` action with the full ordered id list, revert on error.
+
+## 5. Publishing & preview
+- Pages and projects have `draft | published`.
+- Public queries filter `status = 'published'` (and `visible = true` for sections/items).
+- Preview route renders drafts only for an authenticated admin and sets `noindex`.
+- Publishing triggers revalidation of the affected tags and the sitemap.
+
+## 6. Security
+- Auth.js v5 Credentials provider: email + password. Passwords hashed with argon2id (never stored or logged in plain text). One admin account in `admin_users`, created by `pnpm admin:create`; lost password recovered with `pnpm admin:reset-password` run locally against the production DB (no email reset flow in v1).
+- Login rate limiting and lockout: 5 failed attempts → 15-minute lock; generic error message (do not reveal whether the email exists); constant-time comparison.
+- Minimum password length 12; password change requires the current password.
+- `middleware.ts` protects `/admin/**` (redirect to login); **every** Server Action and `/api/upload` also calls `requireAdmin()` itself. Middleware is not the only guard.
+- Session cookie: httpOnly, secure, sameSite=lax; short session length with refresh.
+- CSRF: Server Actions' built-in protection + same-origin checks on route handlers.
+- Upload validation: allowed MIME list (jpg, png, webp, avif, gif, svg (sanitized), mp4, webm, pdf), max size per type, filename sanitization.
+- Rich text output sanitized on render; SVG uploads sanitized or served as `<img>` only.
+- Contact endpoint: zod, honeypot field, rate limit by IP hash, max body length, no HTML in email.
+- Security headers via `next.config.ts` (CSP with needed allowances, X-Content-Type-Options, Referrer-Policy, frame-ancestors none for `/admin`).
+- No secrets in client bundles; `NEXT_PUBLIC_` only for non-sensitive values.
+- Audit: store `updated_by` and write a `revisions` row for content edits.
+
+## 4b. Acceptance tests (manual checklist)
+- [ ] Wrong email/password cannot sign in; 6th rapid failure is locked out.
+- [ ] Logged-out request to any admin action returns 401/redirect.
+- [ ] Edit hero headline → public home updates within ~10 s without redeploy.
+- [ ] Reorder two sections → order persists and reflects on the public page.
+- [ ] Hide a section → disappears from public page, remains in admin.
+- [ ] Create a draft project → not visible publicly; publish → appears in its discipline page and/or home Selected Projects (there are no per-project URLs in v1).
+- [ ] Upload image without alt → admin requires alt before saving where used.
+- [ ] Delete a media file that is in use → blocked with a usage list.
+- [ ] (Only if contact form enabled) Submit → stored, emailed, appears in Messages; 6th rapid submit is rate-limited.
