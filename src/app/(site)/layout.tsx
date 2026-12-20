@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Anton, Caveat, IBM_Plex_Mono, Inter } from 'next/font/google';
 import { MotionProvider } from '@/components/site/MotionProvider';
+import { ScrollProgress } from '@/components/site/ScrollProgress';
 
 const anton = Anton({
   subsets: ['latin'],
@@ -42,7 +43,10 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link site-focus-ring">
         Skip to content
       </a>
-      <MotionProvider>{children}</MotionProvider>
+      <MotionProvider>
+        <ScrollProgress />
+        {children}
+      </MotionProvider>
     </div>
   );
 }

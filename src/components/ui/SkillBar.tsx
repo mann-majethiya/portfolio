@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { SkillBarFill } from '@/components/ui/SkillBarFill';
 
 export interface SkillBarProps {
   label: string;
@@ -31,10 +32,7 @@ export function SkillBar({ label, percentage, icon, className = '' }: SkillBarPr
           aria-valuenow={clamped}
           className="bg-bar-track tablet:w-[var(--size-skill-track-w)] h-[var(--size-skill-track-h)] w-full max-w-full overflow-hidden rounded-[var(--radius-pill)]"
         >
-          <div
-            className="bg-accent h-full rounded-[var(--radius-pill)]"
-            style={{ width: `${clamped}%` }}
-          />
+          <SkillBarFill percentage={clamped} />
         </div>
       </div>
     </div>
