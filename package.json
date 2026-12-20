@@ -23,6 +23,7 @@
     "admin:reset-password": "tsx scripts/admin-reset-password.ts"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.24",
     "@neondatabase/serverless": "^1.2.2",
     "@node-rs/argon2": "^2.2.2",
     "@vercel/blob": "^3.0.0",
@@ -32,6 +33,7 @@
     "next-auth": "5.0.0-beta.32",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },

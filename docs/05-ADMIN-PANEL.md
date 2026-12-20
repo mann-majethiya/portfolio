@@ -29,9 +29,11 @@ Dashboard · Pages · Disciplines · Projects · Skills · Media · Settings  (+
 - Bulk actions: publish, unpublish, delete.
 
 ### Media library
-- Grid with search, filter by type, upload (drag and drop, multi-file, progress).
-- Detail drawer: preview, filename, alt text (required for images), dimensions, size, "used in" list.
-- Replace file keeping the same record; delete blocked if in use.
+- Grid with search, filter by type (`All`, `Images`, `SVG`, `Video`, `PDF`), 24 per page, drag-and-drop multi-file upload with per-file progress and errors.
+- **Upload architecture (works on localhost & Vercel):** The browser uploads directly to Vercel Blob via `@vercel/blob/client` `upload()`, using `/api/upload` solely to issue short-lived client tokens (`requireAdmin()`, same-origin check, `uploads/` prefix, `addRandomSuffix: true`, allowed MIME + max sizes: images 15 MB, PDF 20 MB, video 100 MB). Because Vercel's `onUploadCompleted` webhook cannot reach `localhost`, `/api/upload` rejects webhook callbacks and the client calls `createMediaFromBlob` (or `replaceMedia`) right after upload. The Server Action re-fetches the blob, verifies real file type via magic bytes, rejects unsafe SVGs (`<script>`, `<foreignObject>`, embedded active tags, `on*=` handlers, `javascript:`/`vbscript:`/`data:text/html` URLs), extracts `width`/`height`/`blurDataUrl` via `sharp`, deletes any rejected blob immediately, and writes the `media` row.
+- Detail drawer: preview, editable display filename, alt text (required for images; `"Missing alt"` badge shown on grid cards), dimensions, size, MIME, copyable Blob URL, `"Used in"` list (human-readable paths across `site_settings`, `disciplines`, `skills`, `projects.media_tabs`, `pages.seo`, and `sections.content`).
+- Replace file keeping the same `media.id` and deleting the old blob only after the DB update succeeds; delete blocked when in use with the usage list.
+- Reusable `MediaPicker` modal (search, filter, `imagesOnly` option, inline upload) for Settings, Pages, Disciplines, Projects, and Skills editors.
 
 ### Messages (optional)
 - Inbox list with unread badge; detail view; mark read/archive/delete; export CSV; reply-to via `mailto:`.
