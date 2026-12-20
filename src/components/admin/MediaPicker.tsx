@@ -15,12 +15,13 @@ export interface MediaPickerProps {
   onSelect: (item: MediaItem) => void;
   imagesOnly?: boolean;
   pdfOnly?: boolean;
+  videoOnly?: boolean;
   title?: string;
 }
 
 /**
  * Reusable modal media picker for Settings, Pages, Disciplines, Projects, and Skills editors.
- * Supports searching, type filtering, `imagesOnly`, `pdfOnly`, and inline direct-to-Blob upload.
+ * Supports searching, type filtering, `imagesOnly`, `pdfOnly`, `videoOnly`, and inline direct-to-Blob upload.
  */
 export function MediaPicker({
   open,
@@ -28,11 +29,14 @@ export function MediaPicker({
   onSelect,
   imagesOnly = false,
   pdfOnly = false,
+  videoOnly = false,
   title = 'Select media',
 }: MediaPickerProps) {
   const toast = useToast();
   const [search, setSearch] = useState('');
-  const [type, setType] = useState<MediaFilterType>(imagesOnly ? 'image' : pdfOnly ? 'pdf' : 'all');
+  const [type, setType] = useState<MediaFilterType>(
+    imagesOnly ? 'image' : pdfOnly ? 'pdf' : videoOnly ? 'video' : 'all',
+  );
   const [page, setPage] = useState(1);
   const [items, setItems] = useState<MediaItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -48,10 +52,17 @@ export function MediaPicker({
       try {
         const res = await listMediaAction({
           search: opts.search,
-          type: pdfOnly ? 'pdf' : imagesOnly && opts.type !== 'svg' ? 'image' : opts.type,
+          type: pdfOnly
+            ? 'pdf'
+            : videoOnly
+              ? 'video'
+              : imagesOnly && opts.type !== 'svg'
+                ? 'image'
+                : opts.type,
           page: opts.page,
           imagesOnly,
           pdfOnly,
+          videoOnly,
         });
         if (res.ok) {
           setItems(res.data.items);
@@ -64,7 +75,7 @@ export function MediaPicker({
         setLoading(false);
       }
     },
-    [imagesOnly, pdfOnly, toast],
+    [imagesOnly, pdfOnly, videoOnly, toast],
   );
 
   useEffect(() => {
@@ -130,6 +141,8 @@ export function MediaPicker({
               <p className="text-xs text-neutral-500">Showing images only.</p>
             ) : pdfOnly ? (
               <p className="text-xs text-neutral-500">Showing PDF files only.</p>
+            ) : videoOnly ? (
+              <p className="text-xs text-neutral-500">Showing video files only.</p>
             ) : null}
           </div>
           <button
@@ -156,7 +169,7 @@ export function MediaPicker({
             />
           </div>
 
-          {!imagesOnly && !pdfOnly ? (
+          {!imagesOnly && !pdfOnly && !videoOnly ? (
             <div className="w-36">
               <Select
                 aria-label="Filter media type"
@@ -179,7 +192,13 @@ export function MediaPicker({
             <input
               ref={fileInputRef}
               type="file"
-              accept={pdfOnly ? 'application/pdf' : getMediaAcceptAttribute(imagesOnly)}
+              accept={
+                pdfOnly
+                  ? 'application/pdf'
+                  : videoOnly
+                    ? 'video/mp4,video/webm'
+                    : getMediaAcceptAttribute(imagesOnly)
+              }
               className="hidden"
               onChange={(e) => void handleInlineUpload(e.target.files?.[0])}
             />

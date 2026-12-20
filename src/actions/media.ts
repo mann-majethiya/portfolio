@@ -64,6 +64,7 @@ const listMediaSchema = z.object({
   page: z.number().int().min(1).optional().default(1),
   imagesOnly: z.boolean().optional().default(false),
   pdfOnly: z.boolean().optional().default(false),
+  videoOnly: z.boolean().optional().default(false),
 });
 
 const usageSchema = z.object({
@@ -314,6 +315,8 @@ export const listMediaAction = adminAction(
       conditions.push(inArray(media.mime, [...ALLOWED_IMAGE_MIMES]));
     } else if (input.pdfOnly) {
       conditions.push(inArray(media.mime, [...ALLOWED_PDF_MIMES]));
+    } else if (input.videoOnly) {
+      conditions.push(inArray(media.mime, [...ALLOWED_VIDEO_MIMES]));
     } else if (input.type === 'image') {
       conditions.push(inArray(media.mime, [...ALLOWED_IMAGE_MIMES]));
     } else if (input.type === 'svg') {
