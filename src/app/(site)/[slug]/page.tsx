@@ -153,7 +153,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
                 {projects.map(({ project, sortOrder }, index) => {
                   const number = String(sortOrder).padStart(2, '0');
                   const card = (
-                    <article className="flex min-w-0 flex-col gap-5">
+                    <article className="flex min-w-0 flex-col gap-5 transition-transform duration-300 ease-out hover:-translate-y-1">
                       <ProjectMedia
                         projectTitle={project.title}
                         tabs={project.mediaTabs}
@@ -172,7 +172,9 @@ export default async function SlugPage({ params }: SlugPageProps) {
                   return index < 2 ? (
                     <div key={project.id}>{card}</div>
                   ) : (
-                    <Reveal key={project.id}>{card}</Reveal>
+                    <Reveal key={project.id} delay={(index % 2) * 0.08}>
+                      {card}
+                    </Reveal>
                   );
                 })}
               </div>

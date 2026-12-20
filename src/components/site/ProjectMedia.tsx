@@ -1,11 +1,13 @@
 'use client';
 
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'motion/react';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { MediaTab } from '@/components/site/MediaTab';
 import { PreviewWindow } from '@/components/site/PreviewWindow';
 import type { MediaRow } from '@/db/queries/media';
 import type { MediaTabJson } from '@/db/schema';
+import { MOTION_EASE } from '@/lib/motion';
 import { getYouTubeEmbedUrl, getYouTubeThumbnailUrls } from '@/lib/youtube';
 
 export interface ProjectMediaProps {
@@ -55,12 +57,12 @@ function YouTubeFacade({
           onError={() => {
             if (!useFallback) setUseFallback(true);
           }}
-          className="object-cover"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       ) : null}
       <span
         aria-hidden="true"
-        className="relative z-10 flex h-[var(--projects-play-h)] w-[var(--projects-play-w)] items-center justify-center rounded-[var(--radius-play)] bg-[var(--projects-play-bg)] transition-colors duration-[var(--dur-nav-hover)] group-hover:bg-[var(--color-accent)]"
+        className="relative z-10 flex h-[var(--projects-play-h)] w-[var(--projects-play-w)] items-center justify-center rounded-[var(--radius-play)] bg-[var(--projects-play-bg)] transition-[background-color,transform] duration-[var(--dur-nav-hover)] ease-out group-hover:scale-110 group-hover:bg-[var(--color-accent)]"
       >
         <svg width="20" height="22" viewBox="0 0 20 22" fill="none" className="text-cream ml-0.5">
           <path d="M2 2L18 11L2 20V2Z" fill="currentColor" />
@@ -167,37 +169,48 @@ export function ProjectMedia({
           variant={isVertical ? 'vertical-over-blur' : 'landscape'}
           backdrop={isVertical ? backdropContent : undefined}
         >
-          {activeTab.kind === 'image' && mediaItem ? (
-            <div className="relative h-full w-full">
-              <Image
-                src={mediaItem.url}
-                alt={mediaItem.alt || `${projectTitle} — ${activeTab.label}`}
-                fill
-                sizes="(min-width: 1378px) 630px, 100vw"
-                placeholder={mediaItem.blurDataUrl ? 'blur' : 'empty'}
-                blurDataURL={mediaItem.blurDataUrl ?? undefined}
-                className="object-cover"
-              />
-            </div>
-          ) : activeTab.kind === 'youtube' && activeTab.youtubeUrl ? (
-            playingIndex === safeIndex && embedUrl ? (
-              <iframe
-                key={embedUrl}
-                src={embedUrl}
-                title={`${projectTitle} — ${activeTab.label}`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
-            ) : (
-              <YouTubeFacade
-                youtubeUrl={activeTab.youtubeUrl}
-                title={`${projectTitle} — ${activeTab.label}`}
-                onPlay={() => setPlayingIndex(safeIndex)}
-                eager={eager && safeIndex === 0}
-              />
-            )
-          ) : null}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={`${safeIndex}-${playingIndex === safeIndex ? 'playing' : 'preview'}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: MOTION_EASE.appear }}
+              className="h-full w-full"
+            >
+              {activeTab.kind === 'image' && mediaItem ? (
+                <div className="relative h-full w-full overflow-hidden">
+                  <Image
+                    src={mediaItem.url}
+                    alt={mediaItem.alt || `${projectTitle} — ${activeTab.label}`}
+                    fill
+                    sizes="(min-width: 1378px) 630px, 100vw"
+                    placeholder={mediaItem.blurDataUrl ? 'blur' : 'empty'}
+                    blurDataURL={mediaItem.blurDataUrl ?? undefined}
+                    className="object-cover transition-transform duration-500 ease-out hover:scale-[1.02]"
+                  />
+                </div>
+              ) : activeTab.kind === 'youtube' && activeTab.youtubeUrl ? (
+                playingIndex === safeIndex && embedUrl ? (
+                  <iframe
+                    key={embedUrl}
+                    src={embedUrl}
+                    title={`${projectTitle} — ${activeTab.label}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <YouTubeFacade
+                    youtubeUrl={activeTab.youtubeUrl}
+                    title={`${projectTitle} — ${activeTab.label}`}
+                    onPlay={() => setPlayingIndex(safeIndex)}
+                    eager={eager && safeIndex === 0}
+                  />
+                )
+              ) : null}
+            </motion.div>
+          </AnimatePresence>
         </PreviewWindow>
       </div>
 

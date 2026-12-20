@@ -55,44 +55,45 @@ export async function SelectedProjectsRenderer({ content, anchor }: SelectedProj
                   <Rule tone="dark" />
 
                   <div className="layout-desktop:grid-cols-2 grid grid-cols-1 gap-[var(--projects-grid-gap)] pt-[var(--projects-grid-pt)]">
-                    {items.map((project) => {
+                    {items.map((project, index) => {
                       const number = String(project.homeOrder ?? 0).padStart(2, '0');
                       return (
-                        <article
-                          key={project.id}
-                          className="flex min-w-0 flex-col gap-[var(--projects-card-gap)]"
-                        >
-                          <div className="flex flex-col gap-2">
-                            <div className="flex items-start justify-between gap-4">
-                              <Heading as="h3" variant="card" className="text-cream min-w-0">
-                                {project.title}
-                              </Heading>
-                              <span className="type-ui text-accent shrink-0 pt-1">{number}</span>
+                        <Reveal key={project.id} delay={(index % 2) * 0.08}>
+                          <article className="flex min-w-0 flex-col gap-[var(--projects-card-gap)] transition-transform duration-300 ease-out hover:-translate-y-1">
+                            <div className="flex flex-col gap-2">
+                              <div className="flex items-start justify-between gap-4">
+                                <Heading as="h3" variant="card" className="text-cream min-w-0">
+                                  {project.title}
+                                </Heading>
+                                <span className="type-ui text-accent shrink-0 pt-1">{number}</span>
+                              </div>
+                              {project.subtitle ? (
+                                <span className="type-ui text-muted">{project.subtitle}</span>
+                              ) : null}
                             </div>
-                            {project.subtitle ? (
-                              <span className="type-ui text-muted">{project.subtitle}</span>
+
+                            <ProjectMedia
+                              projectTitle={project.title}
+                              tabs={project.mediaTabs}
+                              resolvedMedia={resolvedMedia}
+                            />
+
+                            <p className="type-body text-cream-70">{project.description}</p>
+
+                            {project.specs.length > 0 ? (
+                              <dl className="flex flex-col gap-2 border-t border-[var(--color-rule-dark)] pt-4">
+                                {project.specs.map((spec) => (
+                                  <div key={spec.label} className="flex justify-between gap-4">
+                                    <dt className="type-meta text-muted">{spec.label}</dt>
+                                    <dd className="type-meta text-cream text-right">
+                                      {spec.value}
+                                    </dd>
+                                  </div>
+                                ))}
+                              </dl>
                             ) : null}
-                          </div>
-
-                          <ProjectMedia
-                            projectTitle={project.title}
-                            tabs={project.mediaTabs}
-                            resolvedMedia={resolvedMedia}
-                          />
-
-                          <p className="type-body text-cream-70">{project.description}</p>
-
-                          {project.specs.length > 0 ? (
-                            <dl className="flex flex-col gap-2 border-t border-[var(--color-rule-dark)] pt-4">
-                              {project.specs.map((spec) => (
-                                <div key={spec.label} className="flex justify-between gap-4">
-                                  <dt className="type-meta text-muted">{spec.label}</dt>
-                                  <dd className="type-meta text-cream text-right">{spec.value}</dd>
-                                </div>
-                              ))}
-                            </dl>
-                          ) : null}
-                        </article>
+                          </article>
+                        </Reveal>
                       );
                     })}
                   </div>
