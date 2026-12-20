@@ -165,3 +165,20 @@
   mix-blend-mode: multiply;
   filter: var(--disciplines-chrome-filter);
 }
+
+/* Keep fixed-nav anchor targets from hiding beneath the floating NavPill */
+section[id] {
+  scroll-margin-top: var(--nav-scroll-margin-mobile);
+}
+
+@media (min-width: 810px) {
+  section[id] {
+    scroll-margin-top: var(--nav-scroll-margin-tablet);
+  }
+}
+
+@media (min-width: 1378px) {
+  section[id] {
+    scroll-margin-top: var(--nav-scroll-margin-desktop);
+  }
+}

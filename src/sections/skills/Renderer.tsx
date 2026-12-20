@@ -92,13 +92,15 @@ export async function SkillsRenderer({ content, anchor }: SkillsRendererProps) {
                       </div>
                     ) : (
                       <div className="flex flex-col gap-6">
-                        <div className="flex max-w-[var(--skills-chips-max)] flex-wrap gap-[var(--skills-chips-gap)]">
+                        <div className="layout-desktop:max-w-[var(--skills-chips-max)] flex max-w-[var(--skills-chips-max-tablet)] flex-wrap gap-[var(--skills-chips-gap)]">
                           {skills.map((skill) => (
                             <Chip key={skill.id}>{skill.name}</Chip>
                           ))}
                         </div>
                         {group.subtitle ? (
-                          <p className="type-body text-ink-70">{group.subtitle}</p>
+                          <p className="type-body text-ink-70 max-w-[var(--skills-group-subtitle-max)] [hyphens:none]">
+                            {group.subtitle}
+                          </p>
                         ) : null}
                       </div>
                     )}

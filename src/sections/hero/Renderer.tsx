@@ -47,7 +47,7 @@ export function HeroRenderer({ content, anchor, resolvedMedia }: HeroRendererPro
               alt={portraitAlt}
               fill
               priority
-              sizes="(min-width: 810px) 58vw, 100vw"
+              sizes="(min-width: 810px) 58vw, 1px"
               placeholder={portrait.blurDataUrl ? 'blur' : 'empty'}
               blurDataURL={portrait.blurDataUrl ?? undefined}
               className="hero-portrait-img"
@@ -129,8 +129,7 @@ export function HeroRenderer({ content, anchor, resolvedMedia }: HeroRendererPro
                 src={portrait.url}
                 alt={portraitAlt}
                 fill
-                priority
-                sizes="100vw"
+                sizes="(max-width: 809px) 100vw, 1px"
                 placeholder={portrait.blurDataUrl ? 'blur' : 'empty'}
                 blurDataURL={portrait.blurDataUrl ?? undefined}
                 className="hero-portrait-img"

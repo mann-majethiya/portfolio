@@ -35,7 +35,7 @@ export async function DisciplinesRenderer({
       <Container>
         <div className="flex flex-col gap-[var(--disciplines-inner-gap)]">
           {/* Header block: eyebrow + H2 + chrome artwork over orange circle */}
-          <Reveal className="flex flex-col gap-6">
+          <Reveal className="tablet:gap-6 flex flex-col gap-[var(--disciplines-header-gap-mobile)]">
             <Pill variant="eyebrow">{content.label}</Pill>
 
             <div className="layout-desktop:flex-row layout-desktop:items-center layout-desktop:justify-between flex flex-col gap-10 pt-2">

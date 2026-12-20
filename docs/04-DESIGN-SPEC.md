@@ -96,6 +96,7 @@ Font source: Google Fonts / custom file (place in `design/assets/fonts/`).
 > - Preview window bar labels render each tab's own label and the real tab count (e.g. `FINAL RENDER / 02`, `DAY 1 / 03`), rather than Framer's mismatched static labels (`FINAL RENDER / 03` on 2-tab project, `HERO / 03` on `DAY 1`).
 - Hero portrait black-and-white treatment (`filter: brightness(0.92) contrast(1.18) grayscale(1)`) and `mix-blend-mode: lighten` are applied in CSS (tokens in `src/styles/tokens.css`), so they automatically apply to any image the owner uploads in `/admin`.
 - Disciplines chrome render blend/filter treatment (`mix-blend-mode: multiply`, `filter: brightness(1.12) contrast(1.25)`, `object-fit: cover`) is applied in CSS (tokens in `src/styles/tokens.css`) over the orange sun circle, so it automatically applies to any uploaded artwork. This blends seamlessly onto the `paper` background instead of showing Framer's solid white rectangle behind the chrome render.
+- Semantic heading levels: Contact `"HAVE A PROJECT IN MIND?"` uses `<h2>` (one `<h1>` per page), and discipline page titles use `<h1>` with the `120 / 92 / 56px` section visual scale (matching Framer's `H2` appearance).
 
 ## 4. Section inventory (one block per section, in page order)
 Copy this block for each section.

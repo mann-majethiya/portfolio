@@ -27,10 +27,14 @@ export function AboutRenderer({ content, anchor, resolvedMedia }: AboutRendererP
     <Section id={anchor ?? 'about'} surface="paper" padding="flush-bottom">
       <Container className="tablet:px-[var(--pad-x-tablet-tight)] layout-desktop:px-[var(--pad-x-desktop)]">
         <div className="flex flex-col gap-[var(--about-inner-gap)]">
-          {/* Top block: eyebrow left, Caveat tagline right (matches live Framer layout) */}
-          <Reveal className="tablet:flex-row tablet:items-baseline tablet:justify-between flex flex-col gap-4">
-            <Pill variant="eyebrow">{content.label}</Pill>
-            <p className="type-script text-accent">{content.scriptTagline}</p>
+          {/* Top block: eyebrow left, Caveat tagline right (single row across all breakpoints) */}
+          <Reveal className="flex items-baseline justify-between gap-3">
+            <Pill variant="eyebrow" className="shrink-0">
+              {content.label}
+            </Pill>
+            <p className="type-script text-accent tablet:text-[var(--text-script-size)] tablet:leading-[var(--text-script-lh)] text-right leading-[var(--about-script-lh-mobile)] text-[var(--about-script-size-mobile)]">
+              {content.scriptTagline}
+            </p>
           </Reveal>
 
           {/* Main block: Polaroid portrait + H3 + paragraphs */}

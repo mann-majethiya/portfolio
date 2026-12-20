@@ -10,24 +10,28 @@ export interface NavPillProps {
   logoText?: string;
   logoHref?: string;
   items: NavItem[];
+  stackOnMobile?: boolean;
   className?: string;
 }
 
 /**
  * Floating pill navigation bar matching the live Framer site:
  * circular logo pill (`M.`) on left, glass pill with uppercase mono links + orange status dot on right.
- * Intentionally stays horizontal at 390px (no hamburger menu on the live site).
+ * `stackOnMobile` stacks into 2 centered rows at `<= 809.98px` (used on discipline pages).
  */
 export function NavPill({
   logoText = 'M.',
   logoHref = '#top',
   items,
+  stackOnMobile = false,
   className = '',
 }: NavPillProps) {
   return (
     <nav
       aria-label="Primary navigation"
-      className={`flex w-full items-center justify-between ${className}`.trim()}
+      className={`flex w-full items-center ${
+        stackOnMobile ? 'tablet:flex-row tablet:justify-between flex-col gap-3' : 'justify-between'
+      } ${className}`.trim()}
     >
       <SiteLink
         href={logoHref}

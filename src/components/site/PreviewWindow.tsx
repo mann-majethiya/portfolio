@@ -48,8 +48,8 @@ export function PreviewWindow({
               {backdrop ?? children}
             </div>
             <div className="bg-ink/45 absolute inset-0" aria-hidden="true" />
-            <div className="relative z-10 flex h-full w-full items-center justify-center">
-              <div className="aspect-[9/16] h-full overflow-hidden">{children}</div>
+            <div className="absolute inset-0 z-10 flex items-center justify-center">
+              <div className="relative aspect-[9/16] h-full overflow-hidden">{children}</div>
             </div>
           </>
         ) : (

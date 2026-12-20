@@ -1,8 +1,10 @@
+import type { Metadata } from 'next';
 import type { ComponentType } from 'react';
 import { NavPill } from '@/components/site/NavPill';
 import { getMediaMapByIds } from '@/db/queries/media';
 import { getPublishedPageBySlug } from '@/db/queries/pages';
 import { getSiteSettings } from '@/db/queries/site';
+import { buildCanonicalUrl, buildPageMetadata, getOgImageUrl } from '@/lib/seo';
 import { sectionRegistry, type SectionRendererProps } from '@/sections/registry';
 
 function collectMediaIdsFromUnknown(value: unknown, out: string[]): void {
@@ -18,6 +20,24 @@ function collectMediaIdsFromUnknown(value: unknown, out: string[]): void {
   for (const nested of Object.values(record)) {
     collectMediaIdsFromUnknown(nested, out);
   }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [pageData, settings] = await Promise.all([getPublishedPageBySlug('/'), getSiteSettings()]);
+
+  const title = pageData?.page.seo.title ?? settings?.siteName ?? 'Portfolio';
+  const description =
+    pageData?.page.seo.description ?? settings?.seoDefaults.description ?? settings?.tagline;
+  const ogImageUrl = getOgImageUrl(settings, pageData?.page.seo.ogMediaId);
+
+  return buildPageMetadata({
+    title,
+    description,
+    path: '/',
+    settings,
+    ogImageUrl,
+    noindex: pageData?.page.seo.noindex,
+  });
 }
 
 export default async function HomePage() {
@@ -38,8 +58,28 @@ export default async function HomePage() {
   const logoInitial = settings?.siteName?.trim()?.[0];
   const logoText = logoInitial ? `${logoInitial.toUpperCase()}.` : '';
 
+  const personJsonLd = settings
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: settings.siteName,
+        jobTitle: settings.tagline,
+        url: buildCanonicalUrl('/'),
+        sameAs: settings.socials.map((s) => s.url),
+      }
+    : null;
+
   return (
     <>
+      {personJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      ) : null}
+
       {navItems.length > 0 ? (
         <header className="tablet:px-[var(--pad-x-tablet-tight)] tablet:py-5 layout-desktop:px-[var(--pad-x-desktop)] layout-desktop:py-6 pointer-events-none fixed top-0 right-0 left-0 z-50 px-[var(--pad-x-mobile)] py-[14px]">
           <div className="pointer-events-auto">
