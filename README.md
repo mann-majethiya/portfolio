@@ -67,8 +67,18 @@ pnpm format                # format files with Prettier
 pnpm format:check          # check formatting with Prettier
 pnpm db:generate           # generate Drizzle migrations
 pnpm db:migrate            # apply Drizzle migrations
-pnpm db:seed               # seed database (stub until Phase 2)
+pnpm db:seed               # seed database
+pnpm db:verify             # verify seeded database counts and assets
 pnpm db:studio             # open Drizzle Studio
-pnpm admin:create          # create admin account (stub until Phase 5)
-pnpm admin:reset-password  # reset admin password (stub until Phase 5)
+pnpm admin:create          # create the single admin account (interactive hidden password)
+pnpm admin:reset-password  # reset admin password and clear lockout
 ```
+
+### Admin setup
+1. Ensure `AUTH_SECRET`, `DATABASE_URL`, and `DATABASE_URL_UNPOOLED` are set in `.env.local` (and optionally `ADMIN_EMAIL`).
+2. Create the single admin account locally:
+   ```bash
+   pnpm admin:create
+   ```
+   The script reads `ADMIN_EMAIL` (or prompts for it), prompts twice for a password with hidden input (minimum 12 characters), hashes it with argon2id, and refuses to run if an admin account already exists.
+3. Visit `/admin/login` to sign in. If locked out or if the password is lost, run `pnpm admin:reset-password` locally against the database.

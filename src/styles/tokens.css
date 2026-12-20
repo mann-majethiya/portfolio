@@ -125,7 +125,10 @@
   --projects-tabs-gap-mobile: 8px;
   --projects-subtitle-max: 340px;
   --projects-play-size: 56px;
-  --projects-play-bg: rgba(12, 12, 12, 0.72);
+  --projects-play-w: 68px;
+  --projects-play-h: 48px;
+  --radius-play: 12px;
+  --projects-play-bg: rgba(12, 12, 12, 0.8);
   --projects-play-border: rgba(233, 228, 218, 0.5);
   --projects-tab-min-h: 66px;
   --projects-tab-min-h-mobile: 85px;

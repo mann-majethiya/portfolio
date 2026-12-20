@@ -67,13 +67,15 @@ Use dnd-kit with keyboard support. On drop, optimistically update UI, call `reor
 - Auth.js v5 Credentials provider: email + password. Passwords hashed with argon2id (never stored or logged in plain text). One admin account in `admin_users`, created by `pnpm admin:create`; lost password recovered with `pnpm admin:reset-password` run locally against the production DB (no email reset flow in v1).
 - Login rate limiting and lockout: 5 failed attempts → 15-minute lock; generic error message (do not reveal whether the email exists); constant-time comparison.
 - Minimum password length 12; password change requires the current password.
-- `middleware.ts` protects `/admin/**` (redirect to login); **every** Server Action and `/api/upload` also calls `requireAdmin()` itself. Middleware is not the only guard.
-- Session cookie: httpOnly, secure, sameSite=lax; short session length with refresh.
+- `src/proxy.ts` (Next.js 16 replacement for `middleware.ts`) protects `/admin/**` (redirect to `/admin/login` and sets `no-store`, `noindex`, `X-Frame-Options: DENY`, `frame-ancestors 'none'`); **every** Server Action and `/api/upload` also calls `requireAdmin()` itself (`src/lib/auth-guard.ts`), and `(panel)/layout.tsx` calls `requireAdminSession()`. Proxy is not the only guard.
+- Session cookie: JWT (8-hour `maxAge`), httpOnly, `sameSite=lax`, `secure` in production (`__Secure-authjs.session-token`).
+- Timing equalization: when the email does not exist or the account is locked, `authorize()` still runs an argon2id verification against a dummy/stored hash before returning `null`.
+- Password reset / creation: local CLI scripts `pnpm admin:create` (reads `ADMIN_EMAIL` or prompts; refuses if an admin already exists) and `pnpm admin:reset-password` (prompts with hidden input; clears lockout).
 - CSRF: Server Actions' built-in protection + same-origin checks on route handlers.
 - Upload validation: allowed MIME list (jpg, png, webp, avif, gif, svg (sanitized), mp4, webm, pdf), max size per type, filename sanitization.
 - Rich text output sanitized on render; SVG uploads sanitized or served as `<img>` only.
 - Contact endpoint: zod, honeypot field, rate limit by IP hash, max body length, no HTML in email.
-- Security headers via `next.config.ts` (CSP with needed allowances, X-Content-Type-Options, Referrer-Policy, frame-ancestors none for `/admin`).
+- Security headers via `next.config.ts` (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and for `/admin/**`: `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store`). Full CSP arrives in Phase 8.
 - No secrets in client bundles; `NEXT_PUBLIC_` only for non-sensitive values.
 - Audit: store `updated_by` and write a `revisions` row for content edits.
 

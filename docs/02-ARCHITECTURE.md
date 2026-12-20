@@ -22,7 +22,9 @@ Contact form ──► /api/contact ──► Neon + Resend
 - **Invalidation:** Admin Server Actions call `invalidateTagsNow(...)` (`updateTag`, immediate read-your-own-writes). Route Handlers call `invalidateTags(...)` (`revalidateTag(tag, 'max')`). Single-argument `revalidateTag(tag)` is deprecated in Next.js 16.
 - **No dynamic clock/randomness** inside Server Components or cached queries (e.g. footer copyright year comes from the DB).
 - **Draft preview:** `/admin/preview/[pageId]` renders unpublished content with a banner; never indexed (`noindex`).
-- **Admin routes** are dynamic, never cached.
+- **Admin routes** are dynamic, never cached (`Cache-Control: no-store, max-age=0`, `X-Robots-Tag: noindex, nofollow`), and use `export const instant = false` so session checks block before streaming.
+- **Auth & protection (Phase 5):** Three layers — (1) `src/proxy.ts` (Next.js 16 replacement for `middleware.ts`) redirects unauthenticated `/admin/**` requests to `/admin/login` and attaches security/no-store headers; (2) `src/lib/auth-guard.ts` exports `requireAdminSession()` (for `(panel)` layouts/pages), `requireAdmin()` (throws 401 `AdminAuthError` for Server Actions/Route Handlers), and `adminAction()` (auth → Zod → execute → `invalidateTagsNow` → typed result); (3) Auth.js v5 Credentials provider (`src/lib/auth.ts` + proxy-safe `src/lib/auth.config.ts`) using `@node-rs/argon2` (`argon2id`, 8h JWT session, timing equalization, 5-attempt / 15-min lockout).
+- **Security headers (`next.config.ts`):** `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` globally; `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `X-Robots-Tag: noindex, nofollow`, and `Cache-Control: no-store, max-age=0` on `/admin/:path*`.
 
 ## 3b. Database client (`src/db/client.ts`)
 - Runtime queries use a lazy **`getDb()`** getter (never a `Proxy`, never validates env at import time) backed by `@neondatabase/serverless` + `drizzle-orm/neon-http` reading `DATABASE_URL` (pooled).

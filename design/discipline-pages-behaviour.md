@@ -31,7 +31,7 @@
   1. `MANN MAJETHIYA — PORTFOLIO` (uppercase cream mono).
   2. `ALL DISCIPLINES` outlined pill (`192×42`, `999px` radius) linking to `/#disciplines`.
 - Padding: `48px 56px` (desktop), `40px` (tablet), `32px 20px` (mobile).
-- Note: Rebuild includes a subtle `1px` `rule-dark` divider above the footer per Phase 3e spec (live Framer omits this rule).
+- No top divider rule above the footer (matches live Framer exactly).
 
 ## 6. Live 404 (`/does-not-exist`)
 - Live Framer serves its **default generic Framer 404** (`Page Not Found | Framer`, white Framer logo mark, sans heading, dark-grey button).

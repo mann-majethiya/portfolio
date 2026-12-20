@@ -6,7 +6,6 @@ import { Container } from '@/components/ui/Container';
 import { Heading } from '@/components/ui/Heading';
 import { SiteLink } from '@/components/ui/Link';
 import { Pill } from '@/components/ui/Pill';
-import { Rule } from '@/components/ui/Rule';
 import { NavPill } from '@/components/site/NavPill';
 import { ProjectMedia } from '@/components/site/ProjectMedia';
 import { Reveal } from '@/components/site/Reveal';
@@ -151,6 +150,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
                         projectTitle={project.title}
                         tabs={project.mediaTabs}
                         resolvedMedia={resolvedMedia}
+                        eager={index === 0}
                       />
                       <div className="flex flex-col gap-2">
                         <span className="type-ui text-accent">{number}</span>
@@ -183,19 +183,16 @@ export default async function SlugPage({ params }: SlugPageProps) {
         </main>
 
         {footer ? (
-          <footer className="tablet:px-[var(--pad-x-tablet)] tablet:py-[var(--space-footer-y-tablet)] type-desktop:px-[var(--pad-x-desktop)] type-desktop:py-[var(--space-footer-y-desktop)] mx-auto flex w-full max-w-[calc(var(--container-max)+var(--pad-x-desktop)*2)] flex-col gap-[var(--discipline-footer-gap)] px-[var(--pad-x-mobile)] py-[var(--space-footer-y-mobile)]">
-            <Rule tone="dark" />
-            <div className="flex flex-col items-start gap-[var(--discipline-footer-gap)]">
-              <span className="type-ui text-cream">{footer.disciplineLabel}</span>
-              <Button
-                variant="outline-pill"
-                href={normalizeSubpageHref(footer.disciplineCta.href)}
-                external={footer.disciplineCta.external}
-                className="min-h-[var(--discipline-pill-h)] min-w-[var(--discipline-pill-w)]"
-              >
-                {footer.disciplineCta.label}
-              </Button>
-            </div>
+          <footer className="tablet:px-[var(--pad-x-tablet)] tablet:py-[var(--space-footer-y-tablet)] type-desktop:px-[var(--pad-x-desktop)] type-desktop:py-[var(--space-footer-y-desktop)] mx-auto flex w-full max-w-[calc(var(--container-max)+var(--pad-x-desktop)*2)] flex-col items-start gap-[var(--discipline-footer-gap)] px-[var(--pad-x-mobile)] py-[var(--space-footer-y-mobile)]">
+            <span className="type-ui text-cream">{footer.disciplineLabel}</span>
+            <Button
+              variant="outline-pill"
+              href={normalizeSubpageHref(footer.disciplineCta.href)}
+              external={footer.disciplineCta.external}
+              className="min-h-[var(--discipline-pill-h)] min-w-[var(--discipline-pill-w)]"
+            >
+              {footer.disciplineCta.label}
+            </Button>
           </footer>
         ) : null}
       </div>

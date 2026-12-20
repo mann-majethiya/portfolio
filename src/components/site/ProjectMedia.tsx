@@ -12,6 +12,7 @@ export interface ProjectMediaProps {
   projectTitle: string;
   tabs: MediaTabJson[];
   resolvedMedia: Record<string, MediaRow>;
+  eager?: boolean;
 }
 
 function formatWindowBarLabel(tab: MediaTabJson, total: number): string {
@@ -23,10 +24,12 @@ function YouTubeFacade({
   youtubeUrl,
   title,
   onPlay,
+  eager = false,
 }: {
   youtubeUrl: string;
   title: string;
   onPlay: () => void;
+  eager?: boolean;
 }) {
   const thumbs = getYouTubeThumbnailUrls(youtubeUrl);
   const [useFallback, setUseFallback] = useState(false);
@@ -46,6 +49,8 @@ function YouTubeFacade({
           alt={title}
           fill
           sizes="(min-width: 1378px) 630px, 100vw"
+          loading={eager ? 'eager' : undefined}
+          fetchPriority={eager ? 'high' : undefined}
           unoptimized
           onError={() => {
             if (!useFallback) setUseFallback(true);
@@ -55,10 +60,10 @@ function YouTubeFacade({
       ) : null}
       <span
         aria-hidden="true"
-        className="relative z-10 flex size-[var(--projects-play-size)] items-center justify-center rounded-[var(--radius-pill)] border border-[var(--projects-play-border)] bg-[var(--projects-play-bg)] transition-opacity duration-[var(--dur-nav-hover)] group-hover:opacity-85"
+        className="relative z-10 flex h-[var(--projects-play-h)] w-[var(--projects-play-w)] items-center justify-center rounded-[var(--radius-play)] bg-[var(--projects-play-bg)] transition-colors duration-[var(--dur-nav-hover)] group-hover:bg-[var(--color-accent)]"
       >
-        <svg width="16" height="18" viewBox="0 0 16 18" fill="none" className="text-cream ml-0.5">
-          <path d="M1 1.5L15 9L1 16.5V1.5Z" fill="currentColor" />
+        <svg width="20" height="22" viewBox="0 0 20 22" fill="none" className="text-cream ml-0.5">
+          <path d="M2 2L18 11L2 20V2Z" fill="currentColor" />
         </svg>
       </span>
     </button>
@@ -71,7 +76,12 @@ function YouTubeFacade({
  * - Multi-tab cards render accessible `role="tablist"` buttons with Arrow/Home/End navigation.
  * - YouTube iframes (`youtube-nocookie.com`) mount ONLY on click and unmount on tab switch.
  */
-export function ProjectMedia({ projectTitle, tabs, resolvedMedia }: ProjectMediaProps) {
+export function ProjectMedia({
+  projectTitle,
+  tabs,
+  resolvedMedia,
+  eager = false,
+}: ProjectMediaProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -184,6 +194,7 @@ export function ProjectMedia({ projectTitle, tabs, resolvedMedia }: ProjectMedia
                 youtubeUrl={activeTab.youtubeUrl}
                 title={`${projectTitle} — ${activeTab.label}`}
                 onPlay={() => setPlayingIndex(safeIndex)}
+                eager={eager && safeIndex === 0}
               />
             )
           ) : null}
