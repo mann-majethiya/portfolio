@@ -56,7 +56,9 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
     const { discipline } = disciplineData;
     const title = discipline.seo.title ?? `${discipline.title} — ${settings?.siteName ?? ''}`;
     const description = discipline.seo.description ?? discipline.tagline;
-    const ogImageUrl = getOgImageUrl(settings, discipline.seo.ogMediaId);
+    const overrideOgId = discipline.seo.ogMediaId;
+    const overrideMedia = overrideOgId ? await getMediaMapByIds([overrideOgId]) : undefined;
+    const ogImageUrl = getOgImageUrl(settings, overrideOgId, overrideMedia);
 
     return buildPageMetadata({
       title,
@@ -72,7 +74,9 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
   if (pageData) {
     const title = pageData.page.seo.title ?? pageData.page.title;
     const description = pageData.page.seo.description ?? settings?.seoDefaults.description;
-    const ogImageUrl = getOgImageUrl(settings, pageData.page.seo.ogMediaId);
+    const overrideOgId = pageData.page.seo.ogMediaId;
+    const overrideMedia = overrideOgId ? await getMediaMapByIds([overrideOgId]) : undefined;
+    const ogImageUrl = getOgImageUrl(settings, overrideOgId, overrideMedia);
 
     return buildPageMetadata({
       title,
@@ -211,8 +215,11 @@ export default async function SlugPage({ params }: SlugPageProps) {
   }
   const resolvedMedia = await getMediaMapByIds(mediaIds);
 
+  const hasFooterSection = pageData.sections.some((s) => s.type === 'footer');
+  const footer = settings?.footer;
+
   return (
-    <>
+    <div className="bg-ink text-cream flex min-h-screen flex-col">
       {navItems.length > 0 ? (
         <header className="tablet:px-[var(--pad-x-tablet)] tablet:py-5 type-desktop:px-[var(--pad-x-desktop)] type-desktop:py-6 pointer-events-none fixed top-0 right-0 left-0 z-50 px-[var(--pad-x-mobile)] py-[14px]">
           <div className="pointer-events-auto">
@@ -220,26 +227,47 @@ export default async function SlugPage({ params }: SlugPageProps) {
           </div>
         </header>
       ) : null}
-      <main>
+      <main className="flex-1">
         <Container fullBleed className="px-0">
-          {pageData.sections.map((section) => {
-            const entry = sectionRegistry[section.type];
-            const Renderer =
-              'Renderer' in entry
-                ? (entry.Renderer as ComponentType<SectionRendererProps<unknown>> | undefined)
-                : undefined;
-            if (!Renderer) return null;
-            return (
-              <Renderer
-                key={section.id}
-                content={section.content}
-                anchor={section.anchor}
-                resolvedMedia={resolvedMedia}
-              />
-            );
-          })}
+          {pageData.sections.length === 0 ? (
+            <div className="mx-auto max-w-[var(--container-max)] px-[var(--pad-x)] pt-36 pb-20">
+              <Heading as="h1" variant="section" className="text-cream">
+                {pageData.page.title}
+              </Heading>
+            </div>
+          ) : (
+            pageData.sections.map((section) => {
+              const entry = sectionRegistry[section.type];
+              const Renderer =
+                'Renderer' in entry
+                  ? (entry.Renderer as ComponentType<SectionRendererProps<unknown>> | undefined)
+                  : undefined;
+              if (!Renderer) return null;
+              return (
+                <Renderer
+                  key={section.id}
+                  content={section.content}
+                  anchor={section.anchor}
+                  resolvedMedia={resolvedMedia}
+                />
+              );
+            })
+          )}
         </Container>
       </main>
-    </>
+      {!hasFooterSection && footer ? (
+        <footer className="tablet:px-[var(--pad-x-tablet)] tablet:py-[var(--space-footer-y-tablet)] type-desktop:px-[var(--pad-x-desktop)] type-desktop:py-[var(--space-footer-y-desktop)] mx-auto flex w-full max-w-[calc(var(--container-max)+var(--pad-x-desktop)*2)] flex-col items-start gap-[var(--discipline-footer-gap)] px-[var(--pad-x-mobile)] py-[var(--space-footer-y-mobile)]">
+          <span className="type-ui text-cream">{footer.disciplineLabel}</span>
+          <Button
+            variant="outline-pill"
+            href={normalizeSubpageHref(footer.disciplineCta.href)}
+            external={footer.disciplineCta.external}
+            className="min-h-[var(--discipline-pill-h)] min-w-[var(--discipline-pill-w)]"
+          >
+            {footer.disciplineCta.label}
+          </Button>
+        </footer>
+      ) : null}
+    </div>
   );
 }

@@ -40,8 +40,9 @@ function defineSection<TSchema extends z.ZodType>(entry: {
 }
 
 /**
- * Section registry (Renderers added progressively in Phase 3; AdminForms in Phase 6).
- * Adding a new section type requires creating `src/sections/<type>/` plus one entry here.
+ * Server-safe section registry (`Renderer` + `schema` + `defaults` + `label` + `description`).
+ * Admin forms live in `src/sections/admin-forms.ts` so Server Components never pull client RHF bundles.
+ * Adding a new section type requires creating `src/sections/<type>/` plus one entry here and in `admin-forms.ts`.
  */
 export const sectionRegistry = {
   hero: defineSection({
@@ -88,7 +89,7 @@ export const sectionRegistry = {
   }),
   footer: defineSection({
     label: 'Footer',
-    description: 'Copyright line, back-to-top link, and discipline-page footer action.',
+    description: 'Placement marker reading copyright and links from Settings > Footer.',
     schema: footerSchema,
     defaults: footerDefaults,
     Renderer: FooterRenderer,
@@ -99,4 +100,12 @@ export type SectionType = keyof typeof sectionRegistry;
 
 export function isSectionType(value: string): value is SectionType {
   return Object.prototype.hasOwnProperty.call(sectionRegistry, value);
+}
+
+export function getSectionRegistryMeta() {
+  return Object.entries(sectionRegistry).map(([type, entry]) => ({
+    type: type as SectionType,
+    label: entry.label,
+    description: entry.description,
+  }));
 }

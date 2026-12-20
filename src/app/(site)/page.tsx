@@ -28,7 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = pageData?.page.seo.title ?? settings?.siteName ?? 'Portfolio';
   const description =
     pageData?.page.seo.description ?? settings?.seoDefaults.description ?? settings?.tagline;
-  const ogImageUrl = getOgImageUrl(settings, pageData?.page.seo.ogMediaId);
+  const overrideOgId = pageData?.page.seo.ogMediaId;
+  const overrideMedia = overrideOgId ? await getMediaMapByIds([overrideOgId]) : undefined;
+  const ogImageUrl = getOgImageUrl(settings, overrideOgId, overrideMedia);
 
   return buildPageMetadata({
     title,

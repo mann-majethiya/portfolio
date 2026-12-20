@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { AdminPlaceholder } from '@/components/admin/AdminPlaceholder';
+import { PagesListClient } from '@/components/admin/PagesListClient';
+import { listPages } from '@/lib/admin/pages-service';
 import { requireAdminSession } from '@/lib/auth-guard';
 
 export const instant = false;
@@ -7,11 +8,6 @@ export const metadata: Metadata = { title: 'Pages' };
 
 export default async function AdminPagesPage() {
   await requireAdminSession();
-  return (
-    <AdminPlaceholder
-      title="Pages"
-      phase="Phase 6"
-      description="Manage site pages, section ordering, visibility, drafts, and SEO metadata."
-    />
-  );
+  const pageList = await listPages();
+  return <PagesListClient initialPages={pageList} />;
 }

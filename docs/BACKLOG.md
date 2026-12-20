@@ -22,3 +22,5 @@ Items tracked for later phases per `AGENTS.md` §6.
 - [ ] **Orphan Vercel Blob cleanup (optional, Phase 8/9):** If a browser completes a direct-to-Blob upload under `uploads/` and the tab closes before `createMediaFromBlob` runs, that unreferenced blob remains in the store. Add an optional admin cleanup/audit script to sweep `uploads/*` blobs not present in the `media` table.
 - [ ] **Bulk media actions & drag-in-grid reorder (optional):** `/admin/media` currently supports single-item detail edit, replace, and delete. Add multi-select bulk delete (respecting usage checks) later if needed.
 - [ ] **Theme / accent colour overrides (post-v1):** Removed from v1 Settings scope — the design is tuned around the existing accent colour (`#f04a1e` / `#b8340f`). DB column `site_settings.theme_overrides` is retained unused for future work.
+- [ ] **Additional section types (post-v1):** Consider adding `rich-text`, `gallery`, and `testimonials` section types once v1 launches.
+- [ ] **Revision history & undo (Phase 8):** `revisions` table deferred to Phase 8 to capture snapshots on page/section/project edits.

@@ -45,14 +45,15 @@ For each phase in `docs/06-BUILD-PLAN.md`:
 1. Produce an **Implementation Plan** artifact and wait for approval before large changes.
 2. Build.
 3. Run `pnpm lint && pnpm typecheck && pnpm build`. Fix everything.
-4. For UI work: open the dev server in the browser agent, screenshot each section at the four breakpoints, and compare against `design/screenshots/`. List every visible difference and fix it. Repeat until no meaningful differences remain.
-5. Report: what was done, what differs from Framer (if anything), what is next.
+4. Do NOT use the browser agent, screenshots, or visual comparison to verify UI work — the owner verifies the UI directly. Verify via `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm format:check`, `pnpm db:verify`, plus non-browser tests (`scripts/tests/` exercising the service/DB layer and HTTP-level `fetch` checks against a production build where useful).
+5. At the end of each phase, write `docs/MANUAL-TEST-<phase>.md`: a short numbered checklist of exactly what the owner should click and what they should see. Keep reports short (30 lines or fewer): what was built, test results, anything unresolved, what is needed from the owner.
 
 ## 6. Definition of done (per phase)
 - Acceptance criteria in the build plan are all met
 - Lint, typecheck, and build pass
 - No TODO/FIXME left without a ticket line in `docs/BACKLOG.md`
-- Visual comparison done for any UI change
+- Service/DB layer tests and HTTP checks (where applicable) pass and clean up after themselves
+- `docs/MANUAL-TEST-<phase>.md` written for the owner's UI check
 
 ## 7. Commands
 ```bash

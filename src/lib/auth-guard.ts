@@ -109,6 +109,19 @@ export function adminAction<TSchema extends z.ZodType, TOutput>(
       if (error instanceof AdminAuthError) {
         return { ok: false, error: error.message, status: 401 };
       }
+      if (
+        error instanceof Error &&
+        'fieldErrors' in error &&
+        typeof error.fieldErrors === 'object' &&
+        error.fieldErrors !== null
+      ) {
+        return {
+          ok: false,
+          error: error.message,
+          fieldErrors: error.fieldErrors as Record<string, string[] | undefined>,
+          status: 400,
+        };
+      }
       const message = error instanceof Error ? error.message : 'Something went wrong.';
       return { ok: false, error: message, status: 500 };
     }
