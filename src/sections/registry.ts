@@ -6,8 +6,10 @@ import { heroSchema } from './hero/schema';
 import { HeroRenderer } from './hero/Renderer';
 import { aboutDefaults } from './about/defaults';
 import { aboutSchema } from './about/schema';
+import { AboutRenderer } from './about/Renderer';
 import { disciplinesDefaults } from './disciplines/defaults';
 import { disciplinesSchema } from './disciplines/schema';
+import { DisciplinesRenderer } from './disciplines/Renderer';
 import { selectedProjectsDefaults } from './selected-projects/defaults';
 import { selectedProjectsSchema } from './selected-projects/schema';
 import { skillsDefaults } from './skills/defaults';
@@ -50,12 +52,14 @@ export const sectionRegistry = {
     description: 'Portrait Polaroid, Caveat tagline, heading, and bio paragraphs.',
     schema: aboutSchema,
     defaults: aboutDefaults,
+    Renderer: AboutRenderer,
   }),
   disciplines: defineSection({
     label: 'Disciplines',
     description: 'Links to discipline pages with chrome artwork.',
     schema: disciplinesSchema,
     defaults: disciplinesDefaults,
+    Renderer: DisciplinesRenderer,
   }),
   'selected-projects': defineSection({
     label: 'Selected Projects',

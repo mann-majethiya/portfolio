@@ -99,6 +99,76 @@
       "filename": "mann-majethiya-cv.pdf",
       "alt": "Mann Majethiya Curriculum Vitae (PDF)",
       "kind": "pdf"
+    },
+    {
+      "key": "icon-photoshop",
+      "sourceUrl": "https://youthful-table-556828.framer.app/#technical-skills",
+      "localPath": "src/db/seed/icons/icon-photoshop.svg",
+      "filename": "icon-photoshop.svg",
+      "alt": "Adobe Photoshop logo",
+      "kind": "icon",
+      "width": 44,
+      "height": 43
+    },
+    {
+      "key": "icon-illustrator",
+      "sourceUrl": "https://youthful-table-556828.framer.app/#technical-skills",
+      "localPath": "src/db/seed/icons/icon-illustrator.svg",
+      "filename": "icon-illustrator.svg",
+      "alt": "Adobe Illustrator logo",
+      "kind": "icon",
+      "width": 44,
+      "height": 43
+    },
+    {
+      "key": "icon-lightroom",
+      "sourceUrl": "https://youthful-table-556828.framer.app/#technical-skills",
+      "localPath": "src/db/seed/icons/icon-lightroom.svg",
+      "filename": "icon-lightroom.svg",
+      "alt": "Adobe Lightroom logo",
+      "kind": "icon",
+      "width": 44,
+      "height": 43
+    },
+    {
+      "key": "icon-indesign",
+      "sourceUrl": "https://youthful-table-556828.framer.app/#technical-skills",
+      "localPath": "src/db/seed/icons/icon-indesign.svg",
+      "filename": "icon-indesign.svg",
+      "alt": "Adobe InDesign logo",
+      "kind": "icon",
+      "width": 44,
+      "height": 43
+    },
+    {
+      "key": "icon-premiere-pro",
+      "sourceUrl": "https://youthful-table-556828.framer.app/#technical-skills",
+      "localPath": "src/db/seed/icons/icon-premiere-pro.svg",
+      "filename": "icon-premiere-pro.svg",
+      "alt": "Adobe Premiere Pro logo",
+      "kind": "icon",
+      "width": 44,
+      "height": 43
+    },
+    {
+      "key": "icon-after-effects",
+      "sourceUrl": "https://youthful-table-556828.framer.app/#technical-skills",
+      "localPath": "src/db/seed/icons/icon-after-effects.svg",
+      "filename": "icon-after-effects.svg",
+      "alt": "Adobe After Effects logo",
+      "kind": "icon",
+      "width": 44,
+      "height": 43
+    },
+    {
+      "key": "icon-blender",
+      "sourceUrl": "https://youthful-table-556828.framer.app/#technical-skills",
+      "localPath": "src/db/seed/icons/icon-blender.svg",
+      "filename": "icon-blender.svg",
+      "alt": "Blender 3D logo",
+      "kind": "icon",
+      "width": 44,
+      "height": 36
     }
   ],
   "siteSettings": {
@@ -849,28 +919,28 @@
         {
           "name": "ADOBE PHOTOSHOP",
           "level": 88,
-          "iconAssetKey": null,
+          "iconAssetKey": "icon-photoshop",
           "sortOrder": 1,
           "visible": true
         },
         {
           "name": "ADOBE ILLUSTRATOR",
           "level": 83,
-          "iconAssetKey": null,
+          "iconAssetKey": "icon-illustrator",
           "sortOrder": 2,
           "visible": true
         },
         {
           "name": "ADOBE LIGHTROOM",
           "level": 79,
-          "iconAssetKey": null,
+          "iconAssetKey": "icon-lightroom",
           "sortOrder": 3,
           "visible": true
         },
         {
           "name": "ADOBE INDESIGN",
           "level": 69,
-          "iconAssetKey": null,
+          "iconAssetKey": "icon-indesign",
           "sortOrder": 4,
           "visible": true
         }
@@ -887,14 +957,14 @@
         {
           "name": "ADOBE PREMIERE PRO",
           "level": 88,
-          "iconAssetKey": null,
+          "iconAssetKey": "icon-premiere-pro",
           "sortOrder": 1,
           "visible": true
         },
         {
           "name": "ADOBE AFTER EFFECTS",
           "level": 79,
-          "iconAssetKey": null,
+          "iconAssetKey": "icon-after-effects",
           "sortOrder": 2,
           "visible": true
         }
@@ -908,7 +978,13 @@
       "sortOrder": 3,
       "visible": true,
       "skills": [
-        { "name": "BLENDER 3D", "level": 75, "iconAssetKey": null, "sortOrder": 1, "visible": true }
+        {
+          "name": "BLENDER 3D",
+          "level": 75,
+          "iconAssetKey": "icon-blender",
+          "sortOrder": 1,
+          "visible": true
+        }
       ]
     },
     {

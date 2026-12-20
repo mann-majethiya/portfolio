@@ -135,3 +135,33 @@
 .site-nav-hover:hover {
   opacity: var(--opacity-nav-hover);
 }
+
+/* Hero portrait treatment (CSS-applied to any uploaded hero image per docs/04-DESIGN-SPEC.md) */
+.hero-portrait-img {
+  object-fit: cover;
+  object-position: var(--hero-media-pos);
+  filter: var(--hero-media-filter);
+}
+
+.hero-mobile-slab {
+  left: var(--hero-mobile-slab-left-390);
+  width: var(--hero-mobile-slab-w);
+}
+
+@media (min-width: 640px) {
+  .hero-mobile-slab {
+    left: var(--hero-mobile-slab-left-768);
+  }
+}
+
+.about-portrait-img {
+  object-fit: cover;
+  object-position: top;
+  filter: var(--about-portrait-filter);
+}
+
+.disciplines-chrome-img {
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  filter: var(--disciplines-chrome-filter);
+}

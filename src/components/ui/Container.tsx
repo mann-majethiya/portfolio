@@ -8,13 +8,14 @@ export interface ContainerProps {
 
 /**
  * Fluid container matching live Framer site:
- * - Inner section wrappers cap at `--container-max` (1328px) and center above desktop widths.
+ * - Inner content spans up to `--container-max` (1328px) plus horizontal padding on each side,
+ *   so border-box max-width is `1328px + 2 * --pad-x` (giving exact 1313px content at 1440px).
  * - `fullBleed` omits the max-width cap (used for fixed nav and Hero).
  */
 export function Container({ children, fullBleed = false, className = '' }: ContainerProps) {
   return (
     <div
-      className={`mx-auto w-full px-[var(--pad-x)] ${fullBleed ? '' : 'max-w-[var(--container-max)]'} ${className}`.trim()}
+      className={`mx-auto w-full px-[var(--pad-x)] ${fullBleed ? '' : 'max-w-[calc(var(--container-max)+var(--pad-x)*2)]'} ${className}`.trim()}
     >
       {children}
     </div>

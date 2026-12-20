@@ -63,10 +63,61 @@
   --space-footer-y-tablet: 40px;
   --space-footer-y-desktop: 48px;
 
-  /* Hero heights */
+  /* Hero heights & layout tokens */
   --hero-h-mobile: 880px;
   --hero-h-tablet: 780px;
   --hero-h-desktop: 900px;
+  --hero-pad-top-mobile: 80px;
+  --hero-pad-top-tablet: 110px;
+  --hero-pad-top-desktop: 120px;
+  --hero-pad-bottom-tablet: 40px;
+  --hero-pad-bottom-desktop: 44px;
+  --hero-content-max: 778px;
+  --hero-h1-max-mobile: 335px;
+  --hero-tagline-max: 46ch;
+  --hero-side-index-gap: 10px;
+  --hero-slab-left: 38.5%;
+  --hero-slab-w: 17%;
+  --hero-media-left: 42%;
+  --hero-media-w: 58%;
+  --hero-media-pos: 50% 28%;
+  --hero-media-filter: brightness(0.92) contrast(1.18) grayscale(1);
+  --hero-scrap-left: 58%;
+  --hero-scrap-right: -2%;
+  --hero-scrap-bottom: -52px;
+  --hero-scrap-h: 150px;
+  --hero-mobile-slab-w: 30%;
+  --hero-mobile-slab-left-390: 86%;
+  --hero-mobile-slab-left-768: 78%;
+  --hero-mobile-bar-h: 74px;
+
+  /* About & Disciplines tokens */
+  --about-inner-gap: 96px;
+  --about-main-gap-desktop: 88px;
+  --about-main-gap-tablet: 43px;
+  --about-main-gap-mobile: 48px;
+  --about-para-gap-desktop: 48px;
+  --about-para-gap-tablet: 24px;
+  --about-copy-gap: 56px;
+  --about-copy-max: 778px;
+  --about-polaroid-w: 467px;
+  --about-portrait-aspect: 436 / 534;
+  --about-portrait-filter: contrast(1.12);
+  --about-divider-gap-mobile: 48px;
+  --about-divider-gap-tablet: 72px;
+  --about-divider-gap-desktop: 96px;
+  --disciplines-inner-gap: 72px;
+  --disciplines-sun-size: 230px;
+  --disciplines-art-w: 520px;
+  --disciplines-art-h: 320px;
+  --disciplines-chrome-filter: brightness(1.12) contrast(1.25);
+  --disciplines-row-py-desktop: 30px;
+  --disciplines-row-gap-desktop: 32px;
+  --disciplines-row-gap-tablet: 20px;
+  --disciplines-row-py-mobile: 24px;
+  --disciplines-row-gap-mobile: 10px;
+  --disciplines-num-w: 64px;
+  --disciplines-desc-max: 420px;
 
   /* Component dimensions */
   --size-nav-logo: 44px;

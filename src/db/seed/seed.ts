@@ -132,21 +132,34 @@ async function main() {
 
     const downloadUrl = toOriginalDownloadUrl(asset.sourceUrl);
     try {
-      const response = await fetch(downloadUrl, {
-        headers: { 'User-Agent': 'mann-portfolio-seed/1.0' },
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      let buffer: Buffer;
+      let contentType: string;
+
+      if (asset.localPath) {
+        const absPath = path.join(process.cwd(), asset.localPath);
+        buffer = await readFile(absPath);
+        contentType = asset.filename.endsWith('.svg')
+          ? 'image/svg+xml'
+          : asset.kind === 'pdf'
+            ? 'application/pdf'
+            : 'application/octet-stream';
+      } else {
+        const response = await fetch(downloadUrl, {
+          headers: { 'User-Agent': 'mann-portfolio-seed/1.0' },
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} ${response.statusText}`);
+        }
+        const rawContentType = response.headers.get('content-type') ?? 'application/octet-stream';
+        contentType = asset.kind === 'pdf' ? 'application/pdf' : rawContentType;
+        buffer = Buffer.from(await response.arrayBuffer());
       }
 
-      const rawContentType = response.headers.get('content-type') ?? 'application/octet-stream';
-      const contentType = asset.kind === 'pdf' ? 'application/pdf' : rawContentType;
-      const buffer = Buffer.from(await response.arrayBuffer());
       const finalExt = getExtFromMimeOrFilename(contentType, asset.filename);
       const finalPathname = `seed/${asset.key}.${finalExt}`;
 
-      let width: number | null = null;
-      let height: number | null = null;
+      let width: number | null = asset.width ?? null;
+      let height: number | null = asset.height ?? null;
       let blurDataUrl: string | null = null;
 
       if (asset.kind !== 'pdf' && !contentType.includes('svg')) {

@@ -13,9 +13,13 @@ export interface SeedAsset {
   key: string;
   /** Original source URL extracted from the live Framer site (query params preserved). */
   sourceUrl: string;
+  /** Optional repo-relative path for locally extracted SVG icons. */
+  localPath?: string;
   filename: string;
   alt: string;
   kind: 'image' | 'icon' | 'pdf';
+  width?: number;
+  height?: number;
 }
 
 export interface SeedMediaTab {

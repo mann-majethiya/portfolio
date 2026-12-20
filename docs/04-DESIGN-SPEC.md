@@ -94,6 +94,7 @@ Font source: Google Fonts / custom file (place in `design/assets/fonts/`).
 > - Omit `"Made in Framer"` badge and Framer editor widget (`Edit Content` pill).
 > - Visible `:focus-visible` focus rings on all interactive buttons and links.
 > - Preview window bar labels render each tab's own label and the real tab count (e.g. `FINAL RENDER / 02`, `DAY 1 / 03`), rather than Framer's mismatched static labels (`FINAL RENDER / 03` on 2-tab project, `HERO / 03` on `DAY 1`).
+- Hero portrait black-and-white treatment (`filter: brightness(0.92) contrast(1.18) grayscale(1)`) and `mix-blend-mode: lighten` are applied in CSS (tokens in `src/styles/tokens.css`), so they automatically apply to any image the owner uploads in `/admin`.
 
 ## 4. Section inventory (one block per section, in page order)
 Copy this block for each section.
