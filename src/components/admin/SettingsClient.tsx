@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useState } from 'react';
-import { useForm, type UseFormReturn } from 'react-hook-form';
+import { useForm, useWatch, type UseFormReturn } from 'react-hook-form';
 import type { MediaItem } from '@/actions/media';
 import {
   updateContactSettings,
@@ -143,12 +143,16 @@ export function SettingsClient({
   const [navError, setNavError] = useState<string | null>(null);
   const [footerError, setFooterError] = useState<string | null>(null);
 
-  const faviconId = identityForm.watch('faviconMediaId');
-  const ogId = identityForm.watch('ogImageMediaId');
-  const resumeId = contactForm.watch('resumeMediaId');
-  const socials = contactForm.watch('socials');
-  const navHome = navForm.watch('navHome');
-  const navSubpages = navForm.watch('navSubpages');
+  const faviconId = useWatch({ control: identityForm.control, name: 'faviconMediaId' });
+  const ogId = useWatch({ control: identityForm.control, name: 'ogImageMediaId' });
+  const resumeId = useWatch({ control: contactForm.control, name: 'resumeMediaId' });
+  const socials = useWatch({ control: contactForm.control, name: 'socials' }) ?? [];
+  const navHome = useWatch({ control: navForm.control, name: 'navHome' }) ?? [];
+  const navSubpages = useWatch({ control: navForm.control, name: 'navSubpages' }) ?? [];
+  const disciplineCtaExternal = useWatch({
+    control: footerForm.control,
+    name: 'disciplineCtaExternal',
+  });
 
   const onSaveIdentity = identityForm.handleSubmit(async (data) => {
     setIdentityError(null);
@@ -660,7 +664,7 @@ export function SettingsClient({
               <Switch
                 id="disciplineCtaExternal"
                 label="Open All disciplines link in a new tab"
-                checked={footerForm.watch('disciplineCtaExternal')}
+                checked={Boolean(disciplineCtaExternal)}
                 onChange={(val) =>
                   footerForm.setValue('disciplineCtaExternal', val, { shouldDirty: true })
                 }

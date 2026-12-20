@@ -8,8 +8,10 @@ import {
   checkAnchorNavWarningsAction,
   deleteSectionAction,
   duplicateSectionAction,
+  publishPageAction,
   reorderSectionsAction,
   toggleSectionAction,
+  unpublishPageAction,
   updatePageAction,
   updateSectionAction,
 } from '@/actions/pages';
@@ -102,6 +104,50 @@ export function PageEditorClient({
   // Delete confirm
   const [deleteTarget, setDeleteTarget] = useState<SectionRow | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  // Publish / unpublish state
+  const [publishing, setPublishing] = useState(false);
+  const [publishProblems, setPublishProblems] = useState<string[]>([]);
+  const [publishWarnings, setPublishWarnings] = useState<string[]>([]);
+
+  const handlePublish = async () => {
+    setPublishing(true);
+    setPublishProblems([]);
+    setPublishWarnings([]);
+    try {
+      const res = await publishPageAction({ id: page.id });
+      if (!res.ok) {
+        const list = res.fieldErrors?.publish ?? [res.error];
+        setPublishProblems(list);
+        toast.error('Cannot publish page — see problems above.');
+        return;
+      }
+      setPage(res.data.page);
+      setPublishWarnings(res.data.warnings);
+      toast.success(
+        res.data.warnings.length > 0 ? 'Page published with warnings.' : 'Page published.',
+      );
+    } finally {
+      setPublishing(false);
+    }
+  };
+
+  const handleUnpublish = async () => {
+    setPublishing(true);
+    setPublishProblems([]);
+    setPublishWarnings([]);
+    try {
+      const res = await unpublishPageAction({ id: page.id });
+      if (!res.ok) {
+        toast.error(res.error);
+        return;
+      }
+      setPage(res.data.page);
+      toast.info('Page unpublished (draft).');
+    } finally {
+      setPublishing(false);
+    }
+  };
 
   const isHome = page.slug === '/';
   const metaByType = new Map(registryMeta.map((m) => [m.type, m]));
@@ -283,19 +329,46 @@ export function PageEditorClient({
             </span>
           </div>
           <p className="mt-0.5 font-mono text-xs text-neutral-500">
-            {isHome ? '/' : `/${page.slug}`} · Publishing controls arrive in Phase 6d
+            {isHome ? '/' : `/${page.slug}`} · Edits to published pages go live immediately
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
-            href={isHome ? '/' : `/${page.slug}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`/preview/${page.id}`}
             className="rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-100"
           >
-            View live page
+            Preview
           </Link>
+          {page.status === 'published' ? (
+            <Link
+              href={isHome ? '/' : `/${page.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-100"
+            >
+              View live
+            </Link>
+          ) : null}
+          {page.status === 'draft' ? (
+            <button
+              type="button"
+              disabled={publishing}
+              onClick={() => void handlePublish()}
+              className="rounded-md bg-emerald-700 px-3.5 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60"
+            >
+              {publishing ? 'Publishing...' : 'Publish'}
+            </button>
+          ) : !isHome ? (
+            <button
+              type="button"
+              disabled={publishing}
+              onClick={() => void handleUnpublish()}
+              className="rounded-md border border-amber-300 bg-amber-50 px-3.5 py-2 text-sm font-medium text-amber-900 hover:bg-amber-100 disabled:opacity-60"
+            >
+              {publishing ? 'Working...' : 'Unpublish'}
+            </button>
+          ) : null}
           {activeTab === 'sections' ? (
             <button
               type="button"
@@ -307,6 +380,34 @@ export function PageEditorClient({
           ) : null}
         </div>
       </div>
+
+      {publishProblems.length > 0 ? (
+        <div
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+        >
+          <p className="font-semibold">Fix these issues before publishing:</p>
+          <ul className="mt-1 list-disc pl-5 text-xs">
+            {publishProblems.map((prob, i) => (
+              <li key={i}>{prob}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {publishWarnings.length > 0 ? (
+        <div
+          role="status"
+          className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"
+        >
+          <p className="font-semibold">Published with warnings:</p>
+          <ul className="mt-1 list-disc pl-5 text-xs">
+            {publishWarnings.map((warn, i) => (
+              <li key={i}>{warn}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {/* Tabs */}
       <div role="tablist" className="flex gap-1.5 border-b border-neutral-200 pb-3">

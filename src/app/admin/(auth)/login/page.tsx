@@ -21,7 +21,9 @@ export default async function AdminLoginPage({
 
   const params = await searchParams;
   const nextPath =
-    params.next && params.next.startsWith('/admin') && !params.next.startsWith('//')
+    params.next &&
+    (params.next.startsWith('/admin') || params.next.startsWith('/preview')) &&
+    !params.next.startsWith('//')
       ? params.next
       : undefined;
 

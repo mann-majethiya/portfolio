@@ -26,6 +26,7 @@ export default async function AdminDashboardPage() {
   const [
     [publishedCount],
     [draftCount],
+    [draftPagesCount],
     [disciplineCount],
     [sectionCount],
     recentProjects,
@@ -36,6 +37,7 @@ export default async function AdminDashboardPage() {
   ] = await Promise.all([
     db.select({ value: count() }).from(projects).where(eq(projects.status, 'published')),
     db.select({ value: count() }).from(projects).where(eq(projects.status, 'draft')),
+    db.select({ value: count() }).from(pages).where(eq(pages.status, 'draft')),
     db.select({ value: count() }).from(disciplines),
     db.select({ value: count() }).from(sections),
     db
@@ -112,6 +114,7 @@ export default async function AdminDashboardPage() {
   const stats = [
     { label: 'Published projects', value: publishedCount?.value ?? 0, href: '/admin/projects' },
     { label: 'Draft projects', value: draftCount?.value ?? 0, href: '/admin/projects' },
+    { label: 'Draft pages', value: draftPagesCount?.value ?? 0, href: '/admin/pages' },
     { label: 'Disciplines', value: disciplineCount?.value ?? 0, href: '/admin/disciplines' },
     { label: 'Sections', value: sectionCount?.value ?? 0, href: '/admin/pages' },
   ];
@@ -135,7 +138,7 @@ export default async function AdminDashboardPage() {
       {/* Counts */}
       <section
         aria-label="Content counts"
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
       >
         {stats.map((stat) => (
           <Link

@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import type { z } from 'zod';
 import type { MediaItem } from '@/actions/media';
 import { Field } from '@/components/admin/Field';
@@ -35,8 +35,9 @@ export function HeroAdminForm({
     defaultValues: initialContent,
   });
 
-  const sideIndex = form.watch('sideIndex') ?? [];
-  const media = form.watch('media');
+  const sideIndex = useWatch({ control: form.control, name: 'sideIndex' }) ?? [];
+  const media = useWatch({ control: form.control, name: 'media' });
+  const ctaExternal = useWatch({ control: form.control, name: 'primaryCta.external' });
 
   return (
     <form onSubmit={form.handleSubmit(async (data) => onSubmit(data))} className="space-y-4">
@@ -95,7 +96,7 @@ export function HeroAdminForm({
         <Switch
           id="hero-cta-ext"
           label="Open primary CTA in new tab"
-          checked={Boolean(form.watch('primaryCta.external'))}
+          checked={Boolean(ctaExternal)}
           onChange={(v) => form.setValue('primaryCta.external', v, { shouldDirty: true })}
         />
         <label htmlFor="hero-cta-ext" className="text-xs text-neutral-700">

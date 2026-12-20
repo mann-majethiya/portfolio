@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Field } from '@/components/admin/Field';
 import { Select } from '@/components/admin/Select';
 import { DragHandleButton, SortableList } from '@/components/admin/SortableList';
@@ -22,7 +22,7 @@ export function SelectedProjectsAdminForm({
     defaultValues: initialContent,
   });
 
-  const groups = form.watch('groups') ?? [];
+  const groups = useWatch({ control: form.control, name: 'groups' }) ?? [];
 
   return (
     <form onSubmit={form.handleSubmit(async (data) => onSubmit(data))} className="space-y-4">

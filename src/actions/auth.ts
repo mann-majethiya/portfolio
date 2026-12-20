@@ -42,7 +42,11 @@ const changePasswordSchema = z
 
 function getSafeAdminNext(raw?: string): string {
   if (!raw) return '/admin';
-  if (raw.startsWith('/admin') && !raw.startsWith('//') && !raw.startsWith('/admin/login')) {
+  if (
+    (raw.startsWith('/admin') || raw.startsWith('/preview')) &&
+    !raw.startsWith('//') &&
+    !raw.startsWith('/admin/login')
+  ) {
     return raw;
   }
   return '/admin';

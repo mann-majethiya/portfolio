@@ -29,7 +29,10 @@ export const proxy = auth((req) => {
   if (!req.auth?.user?.email) {
     const loginUrl = new URL('/admin/login', req.nextUrl.origin);
     const nextPath = `${pathname}${search}`;
-    if (nextPath.startsWith('/admin') && !nextPath.startsWith('//')) {
+    if (
+      (nextPath.startsWith('/admin') || nextPath.startsWith('/preview')) &&
+      !nextPath.startsWith('//')
+    ) {
       loginUrl.searchParams.set('next', nextPath);
     }
     return applyAdminHeaders(NextResponse.redirect(loginUrl));
@@ -39,5 +42,5 @@ export const proxy = auth((req) => {
 });
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/admin/:path*', '/preview/:path*'],
 };

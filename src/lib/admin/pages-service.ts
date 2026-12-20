@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getDb } from '@/db/client';
 import { disciplines, media, pages, sections, type SeoJson } from '@/db/schema';
 import { seoSchema } from '@/lib/validators';
+import { isSectionType, sectionRegistry } from '@/sections/registry';
 
 export const RESERVED_SLUGS = [
   'admin',
@@ -38,6 +39,14 @@ export const updatePageSchema = z.object({
 });
 
 export const deletePageSchema = z.object({
+  id: z.string().uuid(),
+});
+
+export const publishPageSchema = z.object({
+  id: z.string().uuid(),
+});
+
+export const unpublishPageSchema = z.object({
   id: z.string().uuid(),
 });
 
@@ -251,4 +260,108 @@ export async function deletePageService(id: string) {
 
   await db.delete(pages).where(eq(pages.id, id));
   return { deletedId: id, slug: existing.slug };
+}
+
+/**
+ * Validate every section on the page against its registry schema before publishing.
+ * Returns non-blocking warnings for missing image alt text and zero visible sections.
+ */
+export async function publishPageService(id: string) {
+  const db = getDb();
+  const [existing] = await db.select().from(pages).where(eq(pages.id, id)).limit(1);
+  if (!existing) {
+    throw new Error('Page not found.');
+  }
+
+  const pageSections = await db
+    .select()
+    .from(sections)
+    .where(eq(sections.pageId, id))
+    .orderBy(asc(sections.sortOrder));
+
+  const problems: string[] = [];
+  const mediaIds = new Set<string>();
+
+  for (let i = 0; i < pageSections.length; i++) {
+    const sec = pageSections[i]!;
+    if (!isSectionType(sec.type)) {
+      problems.push(`Section #${i + 1}: unknown type "${sec.type}".`);
+      continue;
+    }
+    const entry = sectionRegistry[sec.type];
+    const parsed = entry.schema.safeParse(sec.content);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const path = issue.path.join('.') || 'content';
+        problems.push(`${entry.label} (#${i + 1}) > ${path}: ${issue.message}`);
+      }
+    }
+    collectMediaIdsFromJson(sec.content, mediaIds);
+  }
+
+  if (problems.length > 0) {
+    throw new ServiceValidationError(
+      `Cannot publish — fix ${problems.length} section problem${problems.length === 1 ? '' : 's'}: ${problems.join(' | ')}`,
+      { publish: problems },
+    );
+  }
+
+  const warnings: string[] = [];
+  const visibleCount = pageSections.filter((s) => s.visible).length;
+  if (visibleCount === 0) {
+    warnings.push('This page has no visible sections.');
+  }
+
+  if (mediaIds.size > 0) {
+    const mediaRows = await db
+      .select()
+      .from(media)
+      .where(inArray(media.id, [...mediaIds]));
+    for (const m of mediaRows) {
+      if (m.mime.startsWith('image/') && !m.alt.trim()) {
+        warnings.push(`Image "${m.filename}" is missing alt text.`);
+      }
+    }
+  }
+
+  const [updated] = await db
+    .update(pages)
+    .set({
+      status: 'published',
+      publishedAt: new Date(),
+    })
+    .where(eq(pages.id, id))
+    .returning();
+
+  if (!updated) {
+    throw new Error('Failed to publish page.');
+  }
+
+  return { page: updated, warnings };
+}
+
+export async function unpublishPageService(id: string) {
+  const db = getDb();
+  const [existing] = await db.select().from(pages).where(eq(pages.id, id)).limit(1);
+  if (!existing) {
+    throw new Error('Page not found.');
+  }
+  if (existing.slug === '/') {
+    throw new ServiceValidationError('The home page "/" cannot be unpublished.');
+  }
+
+  const [updated] = await db
+    .update(pages)
+    .set({
+      status: 'draft',
+      publishedAt: null,
+    })
+    .where(eq(pages.id, id))
+    .returning();
+
+  if (!updated) {
+    throw new Error('Failed to unpublish page.');
+  }
+
+  return { page: updated };
 }

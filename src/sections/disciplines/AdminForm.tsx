@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Field } from '@/components/admin/Field';
 import { MediaRefField } from '@/components/admin/MediaRefField';
 import { SubmitButton } from '@/components/admin/SubmitButton';
@@ -22,7 +22,7 @@ export function DisciplinesAdminForm({
     defaultValues: initialContent,
   });
 
-  const artwork = form.watch('artwork');
+  const artwork = useWatch({ control: form.control, name: 'artwork' });
 
   return (
     <form onSubmit={form.handleSubmit(async (data) => onSubmit(data))} className="space-y-4">

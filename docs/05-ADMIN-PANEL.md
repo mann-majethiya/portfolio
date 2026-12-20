@@ -60,10 +60,11 @@ Dashboard · Pages · Disciplines · Projects · Skills · Media · Settings  (+
 Use dnd-kit with keyboard support. On drop, optimistically update UI, call `reorder*` action with the full ordered id list, revert on error.
 
 ## 5. Publishing & preview
-- Pages and projects have `draft | published`.
-- Public queries filter `status = 'published'` (and `visible = true` for sections/items).
-- Preview route renders drafts only for an authenticated admin and sets `noindex`.
-- Publishing triggers revalidation of the affected tags and the sitemap.
+- Pages and projects have `draft | published` status (plus `published_at` on `pages`). **Publishing model (v1):** status is per page; edits made to an already-published page go live immediately on save (versioned drafts are post-v1).
+- Public queries filter `status = 'published'` (and `visible = true` for sections/items). Draft pages return 404 and are omitted from `/sitemap.xml`.
+- Before publishing a page, `publishPage` validates every section against its registry Zod schema and blocks publish with a readable problem list if any fails; missing image alt text and zero visible sections return non-blocking warnings. The home page `/` cannot be unpublished.
+- Preview route `/preview/[pageId]` lives inside `(site)` (real site theme/fonts), is **uncached** and protected by both `src/proxy.ts` and `requireAdminSession()`, supports draft and published pages, adds a fixed `"Preview, not public"` banner with `?hidden=1` toggle, and sends `noindex, nofollow` + `no-store`. Disallowed in `robots.ts`.
+- Publishing/unpublishing invalidates `page:<slug>`, `site`, and `sitemap` cache tags.
 
 ## 6. Security
 - Auth.js v5 Credentials provider: email + password. Passwords hashed with argon2id (never stored or logged in plain text). One admin account in `admin_users`, created by `pnpm admin:create`; lost password recovered with `pnpm admin:reset-password` run locally against the production DB (no email reset flow in v1).

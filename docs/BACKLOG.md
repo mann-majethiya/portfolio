@@ -24,3 +24,4 @@ Items tracked for later phases per `AGENTS.md` §6.
 - [ ] **Theme / accent colour overrides (post-v1):** Removed from v1 Settings scope — the design is tuned around the existing accent colour (`#f04a1e` / `#b8340f`). DB column `site_settings.theme_overrides` is retained unused for future work.
 - [ ] **Additional section types (post-v1):** Consider adding `rich-text`, `gallery`, and `testimonials` section types once v1 launches.
 - [ ] **Revision history & undo (Phase 8):** `revisions` table deferred to Phase 8 to capture snapshots on page/section/project edits.
+- [ ] **Versioned drafts / staged edits on published pages (post-v1):** In v1, publishing is per-page and edits to published pages go live immediately. Add separate draft snapshots/working copies if staged edits on live pages are needed later.

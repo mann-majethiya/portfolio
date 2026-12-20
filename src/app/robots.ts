@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin', '/styleguide'],
+      disallow: ['/admin', '/preview', '/styleguide'],
     },
     sitemap: buildCanonicalUrl('/sitemap.xml'),
   };

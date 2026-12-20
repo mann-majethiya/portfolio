@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Field } from '@/components/admin/Field';
 import { MediaRefField } from '@/components/admin/MediaRefField';
 import { DragHandleButton, SortableList } from '@/components/admin/SortableList';
@@ -23,8 +23,8 @@ export function AboutAdminForm({
     defaultValues: initialContent,
   });
 
-  const paragraphs = form.watch('paragraphs') ?? [];
-  const portrait = form.watch('portrait');
+  const paragraphs = useWatch({ control: form.control, name: 'paragraphs' }) ?? [];
+  const portrait = useWatch({ control: form.control, name: 'portrait' });
 
   return (
     <form onSubmit={form.handleSubmit(async (data) => onSubmit(data))} className="space-y-4">

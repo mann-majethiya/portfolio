@@ -134,6 +134,7 @@ export const pages = pgTable('pages', {
   slug: text('slug').notNull().unique(),
   title: text('title').notNull(),
   status: contentStatusEnum('status').notNull().default('draft'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
   seo: jsonb('seo').$type<SeoJson>().notNull().default({}),
   sortOrder: integer('sort_order').notNull().default(0),
   ...timestamps,

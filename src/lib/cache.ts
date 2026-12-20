@@ -7,6 +7,7 @@ import { cacheTag, revalidateTag, updateTag } from 'next/cache';
  */
 export const CACHE_TAGS = {
   site: 'site',
+  sitemap: 'sitemap',
   media: 'media',
   projects: 'projects',
   skills: 'skills',

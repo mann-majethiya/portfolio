@@ -3,7 +3,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { createPageAction, deletePageAction } from '@/actions/pages';
+import {
+  createPageAction,
+  deletePageAction,
+  publishPageAction,
+  unpublishPageAction,
+} from '@/actions/pages';
 import type { PageListItem } from '@/lib/admin/pages-service';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Field } from './Field';
@@ -28,6 +33,36 @@ export function PagesListClient({ initialPages }: { initialPages: PageListItem[]
   // Delete state
   const [deleteTarget, setDeleteTarget] = useState<PageListItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [busyPageId, setBusyPageId] = useState<string | null>(null);
+
+  const handleTogglePublish = async (pg: PageListItem) => {
+    setBusyPageId(pg.id);
+    try {
+      if (pg.status === 'published') {
+        const res = await unpublishPageAction({ id: pg.id });
+        if (!res.ok) {
+          toast.error(res.error);
+          return;
+        }
+        setPages((prev) => prev.map((p) => (p.id === pg.id ? { ...p, status: 'draft' } : p)));
+        toast.info(`Unpublished "${pg.title}".`);
+      } else {
+        const res = await publishPageAction({ id: pg.id });
+        if (!res.ok) {
+          toast.error(res.error);
+          return;
+        }
+        setPages((prev) => prev.map((p) => (p.id === pg.id ? { ...p, status: 'published' } : p)));
+        if (res.data.warnings.length > 0) {
+          toast.info(`Published with warnings: ${res.data.warnings.join(' ')}`);
+        } else {
+          toast.success(`Published "${pg.title}".`);
+        }
+      }
+    } finally {
+      setBusyPageId(null);
+    }
+  };
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,10 +166,36 @@ export function PagesListClient({ initialPages }: { initialPages: PageListItem[]
                     {new Date(pg.updatedAt).toISOString().slice(0, 16).replace('T', ' ')} UTC
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <div className="inline-flex items-center gap-2">
+                    <div className="inline-flex items-center gap-1.5">
+                      <Link
+                        href={`/preview/${pg.id}`}
+                        className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
+                      >
+                        Preview
+                      </Link>
+                      {pg.status === 'published' ? (
+                        <Link
+                          href={isHome ? '/' : `/${pg.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
+                        >
+                          View live
+                        </Link>
+                      ) : null}
+                      {!(isHome && pg.status === 'published') ? (
+                        <button
+                          type="button"
+                          disabled={busyPageId === pg.id}
+                          onClick={() => void handleTogglePublish(pg)}
+                          className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 hover:bg-neutral-100 disabled:opacity-50"
+                        >
+                          {pg.status === 'published' ? 'Unpublish' : 'Publish'}
+                        </button>
+                      ) : null}
                       <Link
                         href={`/admin/pages/${pg.id}`}
-                        className="rounded border border-neutral-300 bg-white px-3 py-1 text-xs font-medium text-neutral-800 hover:bg-neutral-100"
+                        className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 hover:bg-neutral-100"
                       >
                         Edit
                       </Link>
@@ -142,7 +203,7 @@ export function PagesListClient({ initialPages }: { initialPages: PageListItem[]
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(pg)}
-                          className="rounded border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-800 hover:bg-red-100"
+                          className="rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-800 hover:bg-red-100"
                         >
                           Delete
                         </button>
