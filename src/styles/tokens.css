@@ -107,10 +107,28 @@
   --about-divider-gap-tablet: 72px;
   --about-divider-gap-desktop: 96px;
   --disciplines-inner-gap: 72px;
-  --disciplines-sun-size: 230px;
+  --disciplines-heading-max: 660px;
+  --disciplines-sun-size: 256px;
+  --disciplines-sun-shift-x: 10%;
   --disciplines-art-w: 520px;
   --disciplines-art-h: 320px;
   --disciplines-chrome-filter: brightness(1.12) contrast(1.25);
+
+  /* Selected Projects tokens */
+  --projects-inner-gap: 72px;
+  --projects-groups-gap: 72px;
+  --projects-grid-gap: 48px;
+  --projects-grid-pt: 48px;
+  --projects-group-pb: 24px;
+  --projects-card-gap: 20px;
+  --projects-tabs-gap: 12px;
+  --projects-tabs-gap-mobile: 8px;
+  --projects-subtitle-max: 340px;
+  --projects-play-size: 56px;
+  --projects-play-bg: rgba(12, 12, 12, 0.72);
+  --projects-play-border: rgba(233, 228, 218, 0.5);
+  --projects-tab-min-h: 66px;
+  --projects-tab-min-h-mobile: 85px;
   --disciplines-row-py-desktop: 30px;
   --disciplines-row-gap-desktop: 32px;
   --disciplines-row-gap-tablet: 20px;

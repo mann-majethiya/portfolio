@@ -12,6 +12,7 @@ import { disciplinesSchema } from './disciplines/schema';
 import { DisciplinesRenderer } from './disciplines/Renderer';
 import { selectedProjectsDefaults } from './selected-projects/defaults';
 import { selectedProjectsSchema } from './selected-projects/schema';
+import { SelectedProjectsRenderer } from './selected-projects/Renderer';
 import { skillsDefaults } from './skills/defaults';
 import { skillsSchema } from './skills/schema';
 import { contactDefaults } from './contact/defaults';
@@ -66,6 +67,7 @@ export const sectionRegistry = {
     description: 'Grouped home-page projects with media tabs and previews.',
     schema: selectedProjectsSchema,
     defaults: selectedProjectsDefaults,
+    Renderer: SelectedProjectsRenderer,
   }),
   skills: defineSection({
     label: 'Technical Skills',

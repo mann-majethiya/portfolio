@@ -39,7 +39,11 @@ export async function DisciplinesRenderer({
             <Pill variant="eyebrow">{content.label}</Pill>
 
             <div className="layout-desktop:flex-row layout-desktop:items-center layout-desktop:justify-between flex flex-col gap-10 pt-2">
-              <Heading as="h2" variant="section" className="text-ink max-w-[var(--about-copy-max)]">
+              <Heading
+                as="h2"
+                variant="section"
+                className="text-ink layout-desktop:max-w-[var(--disciplines-heading-max)] max-w-[var(--about-copy-max)]"
+              >
                 {content.heading}
               </Heading>
 
@@ -47,7 +51,7 @@ export async function DisciplinesRenderer({
                 <div className="relative flex aspect-[520/320] w-full max-w-[var(--disciplines-art-w)] shrink-0 items-center justify-center overflow-hidden">
                   <div
                     aria-hidden="true"
-                    className="bg-accent z-0 aspect-square w-[44%] max-w-[var(--disciplines-sun-size)] rounded-[var(--radius-pill)]"
+                    className="bg-accent z-0 aspect-square w-[50%] max-w-[var(--disciplines-sun-size)] translate-x-[var(--disciplines-sun-shift-x)] rounded-[var(--radius-pill)]"
                   />
                   <Image
                     src={artwork.url}
@@ -86,7 +90,10 @@ export async function DisciplinesRenderer({
                       {item.cardDescription ?? item.tagline}
                     </p>
 
-                    <span aria-hidden="true" className="type-arrow text-ink shrink-0">
+                    <span
+                      aria-hidden="true"
+                      className="type-arrow text-ink tablet:inline hidden shrink-0"
+                    >
                       ↗
                     </span>
                   </DisciplineHoverRow>
