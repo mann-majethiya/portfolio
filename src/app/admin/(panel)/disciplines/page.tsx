@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { AdminPlaceholder } from '@/components/admin/AdminPlaceholder';
+import { DisciplinesClient } from '@/components/admin/DisciplinesClient';
+import { listDisciplinesAdmin } from '@/lib/admin/disciplines-service';
 import { requireAdminSession } from '@/lib/auth-guard';
 
 export const instant = false;
@@ -7,11 +8,6 @@ export const metadata: Metadata = { title: 'Disciplines' };
 
 export default async function AdminDisciplinesPage() {
   await requireAdminSession();
-  return (
-    <AdminPlaceholder
-      title="Disciplines"
-      phase="Phase 7"
-      description="Edit discipline names, slugs, taglines, ordering, and empty-state links."
-    />
-  );
+  const data = await listDisciplinesAdmin();
+  return <DisciplinesClient initialDisciplines={data.disciplines} allProjects={data.allProjects} />;
 }
