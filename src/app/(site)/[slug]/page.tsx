@@ -153,7 +153,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
                 {projects.map(({ project, sortOrder }, index) => {
                   const number = String(sortOrder).padStart(2, '0');
                   const card = (
-                    <article className="flex min-w-0 flex-col gap-5 transition-transform duration-300 ease-out hover:-translate-y-1">
+                    <article className="group/card flex min-w-0 flex-col gap-5 transition-transform duration-300 ease-out hover:-translate-y-1">
                       <ProjectMedia
                         projectTitle={project.title}
                         tabs={project.mediaTabs}
@@ -161,8 +161,14 @@ export default async function SlugPage({ params }: SlugPageProps) {
                         eager={index === 0}
                       />
                       <div className="flex flex-col gap-2">
-                        <span className="type-ui text-accent">{number}</span>
-                        <Heading as="h2" variant="video-card" className="text-cream">
+                        <span className="type-ui text-accent inline-block transition-transform duration-300 ease-out group-hover/card:translate-x-0.5">
+                          {number}
+                        </span>
+                        <Heading
+                          as="h2"
+                          variant="video-card"
+                          className="text-cream transition-transform duration-300 ease-out group-hover/card:translate-x-1"
+                        >
                           {project.title}
                         </Heading>
                         <p className="type-body text-muted">{project.description}</p>

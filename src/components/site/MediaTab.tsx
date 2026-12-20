@@ -36,10 +36,10 @@ export function MediaTab({
       aria-controls={ariaControls}
       tabIndex={tabIndex}
       onClick={onClick}
-      className={`site-focus-ring tablet:px-[14px] flex w-full min-w-0 flex-col items-start justify-between gap-[6px] rounded-[var(--radius-frame)] border px-[10px] py-3 text-left ${
+      className={`site-focus-ring tablet:px-[14px] flex w-full min-w-0 cursor-pointer flex-col items-start justify-between gap-[6px] rounded-[var(--radius-frame)] border px-[10px] py-3 text-left transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] ${
         active
           ? 'bg-tab-active border-[var(--color-border-tab-active)]'
-          : 'bg-tab-inactive border-[var(--color-border-tab-inactive)]'
+          : 'bg-tab-inactive hover:bg-tab-active border-[var(--color-border-tab-inactive)] hover:border-[var(--color-border-tab-active)]'
       } ${className}`.trim()}
     >
       <span className="type-ui text-cream max-w-full break-words">{label}</span>

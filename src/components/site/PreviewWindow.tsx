@@ -23,22 +23,24 @@ export function PreviewWindow({
 }: PreviewWindowProps) {
   return (
     <div
-      className={`bg-ink w-full overflow-hidden rounded-[var(--radius-frame)] border border-[var(--color-border-preview)] ${className}`.trim()}
+      className={`bg-ink w-full overflow-hidden rounded-[var(--radius-frame)] border border-[var(--color-border-preview)] transition-colors duration-300 ease-out group-hover/card:border-[var(--color-border-tab-active)] ${className}`.trim()}
     >
-      <div className="flex h-[var(--size-window-bar-h)] items-center gap-2 border-b border-[var(--color-border-preview)] px-4">
+      <div className="flex h-[var(--size-window-bar-h)] items-center gap-2 border-b border-[var(--color-border-preview)] px-4 transition-colors duration-300 ease-out group-hover/card:border-[var(--color-border-tab-active)]">
         <span
           aria-hidden="true"
-          className="bg-accent size-[var(--size-window-dot)] shrink-0 rounded-[var(--radius-pill)]"
+          className="bg-accent size-[var(--size-window-dot)] shrink-0 rounded-[var(--radius-pill)] transition-transform duration-200 ease-out group-hover/card:scale-125"
         />
         <span
           aria-hidden="true"
-          className="bg-dot-muted size-[var(--size-window-dot)] shrink-0 rounded-[var(--radius-pill)]"
+          className="bg-dot-muted size-[var(--size-window-dot)] shrink-0 rounded-[var(--radius-pill)] transition-transform delay-[60ms] duration-200 ease-out group-hover/card:scale-125"
         />
         <span
           aria-hidden="true"
-          className="bg-dot-muted size-[var(--size-window-dot)] shrink-0 rounded-[var(--radius-pill)]"
+          className="bg-dot-muted size-[var(--size-window-dot)] shrink-0 rounded-[var(--radius-pill)] transition-transform delay-[120ms] duration-200 ease-out group-hover/card:scale-125"
         />
-        <span className="type-ui text-muted ml-1 truncate">{label}</span>
+        <span className="type-ui text-muted group-hover/card:text-cream ml-1 truncate transition-colors duration-300 ease-out">
+          {label}
+        </span>
       </div>
 
       <div className="relative aspect-video w-full overflow-hidden">

@@ -59,13 +59,19 @@ export async function SelectedProjectsRenderer({ content, anchor }: SelectedProj
                       const number = String(project.homeOrder ?? 0).padStart(2, '0');
                       return (
                         <Reveal key={project.id} delay={(index % 2) * 0.08}>
-                          <article className="flex min-w-0 flex-col gap-[var(--projects-card-gap)] transition-transform duration-300 ease-out hover:-translate-y-1">
+                          <article className="group/card flex min-w-0 flex-col gap-[var(--projects-card-gap)] transition-transform duration-300 ease-out hover:-translate-y-1">
                             <div className="flex flex-col gap-2">
                               <div className="flex items-start justify-between gap-4">
-                                <Heading as="h3" variant="card" className="text-cream min-w-0">
+                                <Heading
+                                  as="h3"
+                                  variant="card"
+                                  className="text-cream min-w-0 transition-transform duration-300 ease-out group-hover/card:translate-x-1"
+                                >
                                   {project.title}
                                 </Heading>
-                                <span className="type-ui text-accent shrink-0 pt-1">{number}</span>
+                                <span className="type-ui text-accent shrink-0 pt-1 transition-transform duration-300 ease-out group-hover/card:scale-110">
+                                  {number}
+                                </span>
                               </div>
                               {project.subtitle ? (
                                 <span className="type-ui text-muted">{project.subtitle}</span>
