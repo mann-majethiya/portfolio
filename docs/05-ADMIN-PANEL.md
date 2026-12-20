@@ -78,9 +78,10 @@ Use dnd-kit with keyboard support. On drop, optimistically update UI, call `reor
 - Upload validation: allowed MIME list (jpg, png, webp, avif, gif, svg (sanitized), mp4, webm, pdf), max size per type, filename sanitization.
 - Rich text output sanitized on render; SVG uploads sanitized or served as `<img>` only.
 - Contact endpoint: zod, honeypot field, rate limit by IP hash, max body length, no HTML in email.
-- Security headers via `next.config.ts` (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and for `/admin/**`: `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store`). Full CSP arrives in Phase 8.
-- No secrets in client bundles; `NEXT_PUBLIC_` only for non-sensitive values.
-- Audit: store `updated_by` and write a `revisions` row for content edits.
+- Security headers via `next.config.ts` (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security: max-age=63072000; includeSubDomains`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`, and CSP in report-only mode by default via `Content-Security-Policy-Report-Only`, switching to enforced `Content-Security-Policy` when `CSP_ENFORCE=true`; `frame-ancestors 'none'` on `/admin` and `/preview`). Nonce-based CSP is a possible later hardening step.
+- Per-IP login rate limit: Postgres-backed `rate_limits` table (`INSERT ... ON CONFLICT DO UPDATE`), 10 attempts per 15 minutes per HMAC-SHA256-hashed client IP (checked before password verification), complementing the 5-attempt / 15-min per-account lockout.
+- Static guard: `pnpm check:actions` verifies every exported Server Action and Route Handler under `src/actions`, `src/app/api`, and `src/app/admin` is protected by `adminAction`/`requireAdmin` (explicit allow-list for public auth endpoints).
+- Backup & audit: `revisions` table records `create|update|delete` snapshots (last 50 per entity) with restore via `/admin/history` and per-entity History drawers; authenticated `/api/admin/backup` and `pnpm content:export` export content JSON excluding `admin_users` and secrets.
 
 ## 4b. Acceptance tests (manual checklist)
 - [ ] Wrong email/password cannot sign in; 6th rapid failure is locked out.

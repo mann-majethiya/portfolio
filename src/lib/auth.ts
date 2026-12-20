@@ -6,6 +6,7 @@ import { getDb } from '@/db/client';
 import { adminUsers } from '@/db/schema';
 import { authConfig } from '@/lib/auth.config';
 import { getDummyPasswordHash, verifyPassword } from '@/lib/password';
+import { checkAndIncrementRateLimit, getClientIpFromHeaders, hashClientIp } from '@/lib/rate-limit';
 
 export const MAX_FAILED_ATTEMPTS = 5;
 export const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes
@@ -25,7 +26,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: { label: 'Email', type: 'email' },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(rawCredentials) {
+      async authorize(rawCredentials, request) {
+        // Per-IP login rate limit (10 attempts / 15 min) BEFORE any password check
+        const ip = getClientIpFromHeaders(request?.headers);
+        const rateLimitKey = hashClientIp(ip, 'login');
+        const rateCheck = await checkAndIncrementRateLimit(rateLimitKey);
+        if (!rateCheck.allowed) {
+          return null;
+        }
+
         const parsed = loginCredentialsSchema.safeParse(rawCredentials);
         if (!parsed.success) {
           return null;

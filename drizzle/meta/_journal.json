@@ -15,6 +15,13 @@
       "when": 1797774173447,
       "tag": "0001_add_pages_published_at",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797775188027,
+      "tag": "0002_add_rate_limits_and_revisions",
+      "breakpoints": true
     }
   ]
 }

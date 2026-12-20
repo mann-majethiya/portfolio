@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { getDb } from '@/db/client';
 import { siteSettings } from '@/db/schema';
 import { adminAction } from '@/lib/auth-guard';
+import { recordRevision } from '@/lib/admin/revisions-service';
 import { CACHE_TAGS } from '@/lib/cache';
 import {
   contactSettingsSchema,
@@ -29,11 +30,11 @@ async function getDefaultSettingsRow() {
 
 export const updateIdentitySettings = adminAction(
   identitySettingsSchema,
-  async (input) => {
+  async (input, admin) => {
     const existing = await getDefaultSettingsRow();
     const db = getDb();
 
-    await db
+    const [updated] = await db
       .update(siteSettings)
       .set({
         siteName: input.siteName,
@@ -45,7 +46,18 @@ export const updateIdentitySettings = adminAction(
           description: input.seoDescription || undefined,
         },
       })
-      .where(eq(siteSettings.id, existing.id));
+      .where(eq(siteSettings.id, existing.id))
+      .returning();
+
+    if (updated) {
+      await recordRevision({
+        entityType: 'site_settings',
+        entityId: updated.id,
+        action: 'update',
+        snapshot: updated as unknown as Record<string, unknown>,
+        createdBy: admin.email,
+      });
+    }
 
     return { saved: true };
   },
@@ -54,11 +66,11 @@ export const updateIdentitySettings = adminAction(
 
 export const updateContactSettings = adminAction(
   contactSettingsSchema,
-  async (input) => {
+  async (input, admin) => {
     const existing = await getDefaultSettingsRow();
     const db = getDb();
 
-    await db
+    const [updated] = await db
       .update(siteSettings)
       .set({
         contactEmail: input.contactEmail,
@@ -70,7 +82,18 @@ export const updateContactSettings = adminAction(
         resumeMediaId: input.resumeMediaId,
         resumeUrlFallback: input.resumeUrlFallback || null,
       })
-      .where(eq(siteSettings.id, existing.id));
+      .where(eq(siteSettings.id, existing.id))
+      .returning();
+
+    if (updated) {
+      await recordRevision({
+        entityType: 'site_settings',
+        entityId: updated.id,
+        action: 'update',
+        snapshot: updated as unknown as Record<string, unknown>,
+        createdBy: admin.email,
+      });
+    }
 
     return { saved: true };
   },
@@ -79,11 +102,11 @@ export const updateContactSettings = adminAction(
 
 export const updateNavigationSettings = adminAction(
   navigationSettingsSchema,
-  async (input) => {
+  async (input, admin) => {
     const existing = await getDefaultSettingsRow();
     const db = getDb();
 
-    await db
+    const [updated] = await db
       .update(siteSettings)
       .set({
         navHome: input.navHome.map((n) => ({
@@ -97,7 +120,18 @@ export const updateNavigationSettings = adminAction(
           external: n.external,
         })),
       })
-      .where(eq(siteSettings.id, existing.id));
+      .where(eq(siteSettings.id, existing.id))
+      .returning();
+
+    if (updated) {
+      await recordRevision({
+        entityType: 'site_settings',
+        entityId: updated.id,
+        action: 'update',
+        snapshot: updated as unknown as Record<string, unknown>,
+        createdBy: admin.email,
+      });
+    }
 
     return { saved: true };
   },
@@ -106,11 +140,11 @@ export const updateNavigationSettings = adminAction(
 
 export const updateFooterSettings = adminAction(
   footerSettingsSchema,
-  async (input) => {
+  async (input, admin) => {
     const existing = await getDefaultSettingsRow();
     const db = getDb();
 
-    await db
+    const [updated] = await db
       .update(siteSettings)
       .set({
         footer: {
@@ -125,7 +159,18 @@ export const updateFooterSettings = adminAction(
           },
         },
       })
-      .where(eq(siteSettings.id, existing.id));
+      .where(eq(siteSettings.id, existing.id))
+      .returning();
+
+    if (updated) {
+      await recordRevision({
+        entityType: 'site_settings',
+        entityId: updated.id,
+        action: 'update',
+        snapshot: updated as unknown as Record<string, unknown>,
+        createdBy: admin.email,
+      });
+    }
 
     return { saved: true };
   },

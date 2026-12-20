@@ -15,6 +15,7 @@ import type { disciplines } from '@/db/schema';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Field } from './Field';
 import { FormError } from './FormError';
+import { HistoryDrawer } from './HistoryDrawer';
 import { Select } from './Select';
 import { DragHandleButton, SortableList } from './SortableList';
 import { SubmitButton } from './SubmitButton';
@@ -78,6 +79,7 @@ export function DisciplinesClient({
   // Delete confirm
   const [deleteTarget, setDeleteTarget] = useState<DisciplineBundle | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const openCreate = () => {
     setSlug('');
@@ -357,13 +359,24 @@ export function DisciplinesClient({
                   ? 'New discipline'
                   : `Edit ${drawer.bundle?.discipline.title}`}
               </h2>
-              <button
-                type="button"
-                onClick={() => setDrawer(null)}
-                className="rounded px-2 py-1 text-xs text-neutral-600 hover:bg-neutral-100"
-              >
-                Close
-              </button>
+              <div className="flex items-center gap-2">
+                {drawer.mode === 'edit' && drawer.bundle ? (
+                  <button
+                    type="button"
+                    onClick={() => setHistoryOpen(true)}
+                    className="rounded border border-neutral-300 bg-white px-2 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
+                  >
+                    History
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setDrawer(null)}
+                  className="rounded px-2 py-1 text-xs text-neutral-600 hover:bg-neutral-100"
+                >
+                  Close
+                </button>
+              </div>
             </div>
 
             <div className="space-y-6 p-5">
@@ -553,6 +566,17 @@ export function DisciplinesClient({
           </ul>
         ) : null}
       </ConfirmDialog>
+
+      {drawer?.bundle ? (
+        <HistoryDrawer
+          open={historyOpen}
+          onClose={() => setHistoryOpen(false)}
+          entityType="discipline"
+          entityId={drawer.bundle.id}
+          title="Discipline revision history"
+          onRestored={() => window.location.reload()}
+        />
+      ) : null}
     </div>
   );
 }

@@ -20,7 +20,9 @@
     "db:verify": "tsx src/db/seed/verify.ts",
     "db:studio": "drizzle-kit studio",
     "admin:create": "tsx scripts/admin-create.ts",
-    "admin:reset-password": "tsx scripts/admin-reset-password.ts"
+    "admin:reset-password": "tsx scripts/admin-reset-password.ts",
+    "content:export": "tsx scripts/content-export.ts",
+    "check:actions": "tsx scripts/check-actions.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

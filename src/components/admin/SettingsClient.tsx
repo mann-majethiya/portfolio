@@ -24,6 +24,7 @@ import {
 } from '@/lib/settings-schemas';
 import { Field } from './Field';
 import { FormError } from './FormError';
+import { HistoryDrawer } from './HistoryDrawer';
 import { MediaPicker } from './MediaPicker';
 import { MediaThumbnail } from './MediaThumbnail';
 import { DragHandleButton, SortableList } from './SortableList';
@@ -68,6 +69,7 @@ export function SettingsClient({
   const [activeTab, setActiveTab] = useState<SettingsTab>('identity');
   const [mediaMap, setMediaMap] = useState<Record<string, MediaItem>>(initialMedia);
   const [pickerTarget, setPickerTarget] = useState<'favicon' | 'og' | 'resume' | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   // --- Form 1: Identity & SEO ---
   const identityForm = useForm<IdentitySettingsInput>({
@@ -220,12 +222,44 @@ export function SettingsClient({
           </p>
         </div>
 
-        <Link
-          href="/admin/settings/account"
-          className="inline-flex w-fit rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100"
-        >
-          Account &amp; password
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setHistoryOpen(true)}
+            className="inline-flex w-fit rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100"
+          >
+            History
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void (async () => {
+                const res = await fetch('/api/admin/backup');
+                if (!res.ok) {
+                  toast.error('Failed to download backup.');
+                  return;
+                }
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                link.click();
+                URL.revokeObjectURL(url);
+                toast.success('Backup downloaded.');
+              })();
+            }}
+            className="inline-flex w-fit rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100"
+          >
+            Download content backup
+          </button>
+          <Link
+            href="/admin/settings/account"
+            className="inline-flex w-fit rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100"
+          >
+            Account &amp; password
+          </Link>
+        </div>
       </div>
 
       {/* Tabs */}
@@ -709,6 +743,15 @@ export function SettingsClient({
             contactForm.setValue('resumeMediaId', item.id, { shouldDirty: true });
           }
         }}
+      />
+
+      <HistoryDrawer
+        open={historyOpen}
+        onClose={() => setHistoryOpen(false)}
+        entityType="site_settings"
+        entityId={settings.id}
+        title="Settings revision history"
+        onRestored={() => window.location.reload()}
       />
     </div>
   );

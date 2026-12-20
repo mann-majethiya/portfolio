@@ -15,6 +15,7 @@ import { getYouTubeThumbnailUrls } from '@/lib/youtube';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Field } from './Field';
 import { FormError } from './FormError';
+import { HistoryDrawer } from './HistoryDrawer';
 import { MediaPicker } from './MediaPicker';
 import { MediaThumbnail } from './MediaThumbnail';
 import { Select } from './Select';
@@ -63,6 +64,7 @@ export function ProjectsClient({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [bulking, setBulking] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   // Drawer form state (strictly public-rendered fields only!)
   const [drawer, setDrawer] = useState<{ mode: 'create' | 'edit'; bundle?: ProjectBundle } | null>(
@@ -549,13 +551,24 @@ export function ProjectsClient({
               <h2 className="text-sm font-semibold text-neutral-900">
                 {drawer.mode === 'create' ? 'New project' : `Edit ${drawer.bundle?.project.title}`}
               </h2>
-              <button
-                type="button"
-                onClick={() => setDrawer(null)}
-                className="rounded px-2 py-1 text-xs text-neutral-600 hover:bg-neutral-100"
-              >
-                Close
-              </button>
+              <div className="flex items-center gap-2">
+                {drawer.mode === 'edit' && drawer.bundle ? (
+                  <button
+                    type="button"
+                    onClick={() => setHistoryOpen(true)}
+                    className="rounded border border-neutral-300 bg-white px-2 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
+                  >
+                    History
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setDrawer(null)}
+                  className="rounded px-2 py-1 text-xs text-neutral-600 hover:bg-neutral-100"
+                >
+                  Close
+                </button>
+              </div>
             </div>
 
             <form onSubmit={handleSave} className="space-y-5 p-5">
@@ -917,6 +930,17 @@ export function ProjectsClient({
         onConfirm={() => void handleBulkDelete()}
         onCancel={() => setBulkDeleteOpen(false)}
       />
+
+      {drawer?.bundle ? (
+        <HistoryDrawer
+          open={historyOpen}
+          onClose={() => setHistoryOpen(false)}
+          entityType="project"
+          entityId={drawer.bundle.project.id}
+          title="Project revision history"
+          onRestored={() => window.location.reload()}
+        />
+      ) : null}
     </div>
   );
 }

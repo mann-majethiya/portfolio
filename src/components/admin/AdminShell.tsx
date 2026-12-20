@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { label: 'Projects', href: '/admin/projects' },
   { label: 'Skills', href: '/admin/skills' },
   { label: 'Media', href: '/admin/media' },
+  { label: 'History', href: '/admin/history' },
   { label: 'Settings', href: '/admin/settings' },
 ] as const;
 

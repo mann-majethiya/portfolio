@@ -20,6 +20,7 @@ import {
 
 export const contentStatusEnum = pgEnum('content_status', ['draft', 'published']);
 export const skillGroupDisplayEnum = pgEnum('skill_group_display', ['bars', 'chips']);
+export const revisionActionEnum = pgEnum('revision_action', ['create', 'update', 'delete']);
 
 // ---------------------------------------------------------------------------
 // Shared JSON types
@@ -264,3 +265,25 @@ export const adminUsers = pgTable('admin_users', {
   lastLoginAt: timestamp('last_login_at', { withTimezone: true }),
   ...timestamps,
 });
+
+export const rateLimits = pgTable('rate_limits', {
+  key: text('key').primaryKey(),
+  count: integer('count').notNull().default(1),
+  resetAt: timestamp('reset_at', { withTimezone: true }).notNull(),
+});
+
+export const revisions = pgTable(
+  'revisions',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    entityType: text('entity_type').notNull(),
+    entityId: uuid('entity_id').notNull(),
+    action: revisionActionEnum('action').notNull(),
+    snapshot: jsonb('snapshot').$type<Record<string, unknown>>().notNull(),
+    createdBy: text('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('revisions_entity_created_idx').on(table.entityType, table.entityId, table.createdAt),
+  ],
+);

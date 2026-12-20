@@ -22,6 +22,7 @@ import type { SectionType } from '@/sections/registry';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Field } from './Field';
 import { FormError } from './FormError';
+import { HistoryDrawer } from './HistoryDrawer';
 import { MediaPicker } from './MediaPicker';
 import { MediaThumbnail } from './MediaThumbnail';
 import { DragHandleButton, SortableList } from './SortableList';
@@ -109,6 +110,7 @@ export function PageEditorClient({
   const [publishing, setPublishing] = useState(false);
   const [publishProblems, setPublishProblems] = useState<string[]>([]);
   const [publishWarnings, setPublishWarnings] = useState<string[]>([]);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const handlePublish = async () => {
     setPublishing(true);
@@ -692,13 +694,22 @@ export function PageEditorClient({
               <h2 className="text-sm font-semibold text-neutral-900">
                 Edit {metaByType.get(editing.type as SectionType)?.label ?? editing.type}
               </h2>
-              <button
-                type="button"
-                onClick={() => setEditing(null)}
-                className="rounded px-2 py-1 text-xs text-neutral-600 hover:bg-neutral-100"
-              >
-                Close
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHistoryOpen(true)}
+                  className="rounded border border-neutral-300 bg-white px-2 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
+                >
+                  History
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditing(null)}
+                  className="rounded px-2 py-1 text-xs text-neutral-600 hover:bg-neutral-100"
+                >
+                  Close
+                </button>
+              </div>
             </div>
 
             <div className="space-y-5 p-5">
@@ -783,6 +794,17 @@ export function PageEditorClient({
           setSeoOgId(item.id);
         }}
       />
+
+      {editing ? (
+        <HistoryDrawer
+          open={historyOpen}
+          onClose={() => setHistoryOpen(false)}
+          entityType="section"
+          entityId={editing.id}
+          title="Section revision history"
+          onRestored={() => window.location.reload()}
+        />
+      ) : null}
     </div>
   );
 }
