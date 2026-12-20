@@ -204,6 +204,7 @@ export function ProjectMedia({
       {showTabList ? (
         <div
           role="tablist"
+          tabIndex={-1}
           aria-label={`${projectTitle} media`}
           onKeyDown={handleKeyDown}
           className={tabGridClass}

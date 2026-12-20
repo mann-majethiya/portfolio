@@ -6,28 +6,30 @@ import { getVisibleDisciplines } from '@/db/queries/disciplines';
 import { applyCacheTags, CACHE_TAGS } from '@/lib/cache';
 import { buildCanonicalUrl } from '@/lib/seo';
 
-async function getPublishedCustomPages() {
+async function getPublishedPages() {
   'use cache';
   applyCacheTags(CACHE_TAGS.sitemap, CACHE_TAGS.site);
 
   const db = getDb();
-  const rows = await db
+  return db
     .select({ slug: pages.slug, updatedAt: pages.updatedAt })
     .from(pages)
     .where(eq(pages.status, 'published'));
-
-  return rows.filter((p) => p.slug !== '/');
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ disciplines }, customPages] = await Promise.all([
+  const [{ disciplines }, publishedPages] = await Promise.all([
     getVisibleDisciplines(),
-    getPublishedCustomPages(),
+    getPublishedPages(),
   ]);
+
+  const homePage = publishedPages.find((p) => p.slug === '/');
+  const customPages = publishedPages.filter((p) => p.slug !== '/');
 
   return [
     {
       url: buildCanonicalUrl('/'),
+      ...(homePage?.updatedAt ? { lastModified: homePage.updatedAt } : {}),
       changeFrequency: 'weekly',
       priority: 1,
     },

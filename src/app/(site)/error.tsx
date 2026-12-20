@@ -14,6 +14,8 @@ export default function SiteError({
 }) {
   return (
     <main className="bg-ink text-cream flex min-h-screen items-center">
+      <meta name="robots" content="noindex, nofollow" />
+      <title>Something Went Wrong</title>
       <Section surface="ink">
         <Container className="flex flex-col items-start gap-6">
           <Pill variant="eyebrow-accent">ERROR</Pill>

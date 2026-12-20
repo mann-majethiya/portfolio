@@ -563,12 +563,17 @@ export function MediaLibraryClient({ initialData }: { initialData: ListMediaResu
 
               {/* Blob URL */}
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-neutral-600">Blob URL</label>
+                <label
+                  htmlFor="media-detail-blob-url"
+                  className="block text-xs font-medium text-neutral-600"
+                >
+                  Blob URL
+                </label>
                 <div className="flex gap-2">
                   <input
+                    id="media-detail-blob-url"
                     readOnly
                     value={selected.url}
-                    aria-label="Blob URL"
                     className="min-w-0 flex-1 rounded-md border border-neutral-300 bg-neutral-50 px-2.5 py-1.5 text-xs text-neutral-700"
                   />
                   <button

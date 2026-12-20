@@ -144,7 +144,7 @@ export function HeroRenderer({ content, anchor, resolvedMedia }: HeroRendererPro
             label={content.scrollDown.label}
             className="[&_span]:text-ink [&_span:first-child]:border-[var(--color-border-chip)]"
           />
-          <span className="type-ui text-dim whitespace-nowrap">{content.eyebrow}</span>
+          <span className="type-ui text-ink-70 whitespace-nowrap">{content.eyebrow}</span>
         </div>
       </div>
     </section>

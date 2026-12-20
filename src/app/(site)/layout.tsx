@@ -39,6 +39,9 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <noscript>
         <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
       </noscript>
+      <a href="#main-content" className="skip-link site-focus-ring">
+        Skip to content
+      </a>
       <MotionProvider>{children}</MotionProvider>
     </div>
   );

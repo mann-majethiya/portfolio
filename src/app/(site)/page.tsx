@@ -71,6 +71,16 @@ export default async function HomePage() {
       }
     : null;
 
+  const websiteJsonLd = settings
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: settings.siteName,
+        description: settings.seoDefaults.description ?? settings.tagline,
+        url: buildCanonicalUrl('/'),
+      }
+    : null;
+
   return (
     <>
       {personJsonLd ? (
@@ -78,6 +88,14 @@ export default async function HomePage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      ) : null}
+      {websiteJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, '\\u003c'),
           }}
         />
       ) : null}
@@ -90,7 +108,7 @@ export default async function HomePage() {
         </header>
       ) : null}
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {pageData?.sections.map((section) => {
           const entry = sectionRegistry[section.type];
           const Renderer =

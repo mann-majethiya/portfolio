@@ -130,7 +130,11 @@ export default async function SlugPage({ params }: SlugPageProps) {
           </header>
         ) : null}
 
-        <main className="tablet:pt-[var(--nav-scroll-margin-tablet)] type-desktop:pt-[var(--nav-scroll-margin-desktop)] flex-1 pt-[var(--nav-scroll-margin-mobile)]">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="tablet:pt-[var(--nav-scroll-margin-tablet)] type-desktop:pt-[var(--nav-scroll-margin-desktop)] flex-1 pt-[var(--nav-scroll-margin-mobile)]"
+        >
           <div className="tablet:px-[var(--pad-x-tablet)] tablet:py-[var(--space-section-y-tablet)] type-desktop:px-[var(--pad-x-desktop)] type-desktop:py-[var(--discipline-gallery-gap)] mx-auto flex w-full max-w-[calc(var(--container-max)+var(--pad-x-desktop)*2)] flex-col gap-[var(--discipline-gallery-gap)] px-[var(--pad-x-mobile)] py-[var(--space-section-y-mobile)]">
             {/* Header */}
             <header className="flex flex-col gap-5">
@@ -158,7 +162,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
                       />
                       <div className="flex flex-col gap-2">
                         <span className="type-ui text-accent">{number}</span>
-                        <Heading as="h3" variant="video-card" className="text-cream">
+                        <Heading as="h2" variant="video-card" className="text-cream">
                           {project.title}
                         </Heading>
                         <p className="type-body text-muted">{project.description}</p>
@@ -227,7 +231,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
           </div>
         </header>
       ) : null}
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Container fullBleed className="px-0">
           {pageData.sections.length === 0 ? (
             <div className="mx-auto max-w-[var(--container-max)] px-[var(--pad-x)] pt-36 pb-20">

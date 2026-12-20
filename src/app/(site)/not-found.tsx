@@ -1,8 +1,14 @@
+import type { Metadata } from 'next';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Heading } from '@/components/ui/Heading';
 import { Pill } from '@/components/ui/Pill';
 import { Section } from '@/components/ui/Section';
+
+export const metadata: Metadata = {
+  title: 'Page Not Found',
+  robots: { index: false, follow: false },
+};
 
 export default function SiteNotFound() {
   return (

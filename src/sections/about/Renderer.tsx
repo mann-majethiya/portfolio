@@ -59,7 +59,7 @@ export function AboutRenderer({ content, anchor, resolvedMedia }: AboutRendererP
             ) : null}
 
             <div className="flex w-full max-w-[var(--about-copy-max)] flex-col gap-[var(--about-copy-gap)]">
-              <Heading as="h3" variant="group" className="text-ink">
+              <Heading as="h2" variant="group" className="text-ink">
                 {content.heading}
               </Heading>
 
