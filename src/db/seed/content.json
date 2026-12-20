@@ -197,14 +197,38 @@
     "resumeAssetKey": "cv-pdf",
     "resumeUrlFallback": "https://drive.google.com/uc?export=download&id=15yE4XaCLYsVAXQr0YqJwxEoLDecmpX1l",
     "navHome": [
-      { "label": "ABOUT", "href": "#about", "external": false },
-      { "label": "SKILLS", "href": "#technical-skills", "external": false },
-      { "label": "CONTACT", "href": "#contact", "external": false }
+      {
+        "label": "ABOUT",
+        "href": "#about",
+        "external": false
+      },
+      {
+        "label": "SKILLS",
+        "href": "#technical-skills",
+        "external": false
+      },
+      {
+        "label": "CONTACT",
+        "href": "#contact",
+        "external": false
+      }
     ],
     "navSubpages": [
-      { "label": "ABOUT", "href": "./#about", "external": false },
-      { "label": "WORK", "href": "./#disciplines", "external": false },
-      { "label": "CONTACT", "href": "./#contact", "external": false }
+      {
+        "label": "ABOUT",
+        "href": "./#about",
+        "external": false
+      },
+      {
+        "label": "WORK",
+        "href": "./#disciplines",
+        "external": false
+      },
+      {
+        "label": "CONTACT",
+        "href": "./#contact",
+        "external": false
+      }
     ],
     "footer": {
       "copyright": "© 2026 MANN MAJETHIYA",
@@ -303,8 +327,14 @@
             "heading": "SELECTED PROJECTS",
             "subtitle": "Selected work across 3D visualisation, experiential design, motion and film.",
             "groups": [
-              { "key": "3d-experiential", "label": "3D & EXPERIENTIAL DESIGN" },
-              { "key": "motion-video", "label": "MOTION GRAPHICS & VIDEO PRODUCTION" }
+              {
+                "key": "3d-experiential",
+                "label": "3D & EXPERIENTIAL DESIGN"
+              },
+              {
+                "key": "motion-video",
+                "label": "MOTION GRAPHICS & VIDEO PRODUCTION"
+              }
             ]
           }
         },
@@ -331,24 +361,9 @@
             "scriptTagline": "Say hello",
             "heading": "HAVE A PROJECT IN MIND?",
             "stickyNote": "Get in touch about roles, collaborations or project enquiries.",
-            "email": "mannmajethiyaworks@gmail.com",
-            "socials": [
-              {
-                "label": "INSTAGRAM",
-                "url": "https://www.instagram.com/mann_mojito/",
-                "icon": "instagram"
-              },
-              {
-                "label": "LINKEDIN",
-                "url": "https://www.linkedin.com/in/mann-majethiya-787937220/",
-                "icon": "linkedin"
-              }
-            ],
             "cv": {
               "label": "Download my CV",
-              "meta": "PDF · Curriculum Vitae",
-              "assetKey": "cv-pdf",
-              "fallbackUrl": "https://drive.google.com/uc?export=download&id=15yE4XaCLYsVAXQr0YqJwxEoLDecmpX1l"
+              "meta": "PDF · Curriculum Vitae"
             }
           }
         },
@@ -357,17 +372,7 @@
           "sortOrder": 6,
           "visible": true,
           "anchor": null,
-          "content": {
-            "copyright": "© 2026 MANN MAJETHIYA",
-            "backToTopLabel": "BACK TO TOP ↑",
-            "backToTopHref": "#top",
-            "disciplineLabel": "MANN MAJETHIYA — PORTFOLIO",
-            "disciplineCta": {
-              "label": "ALL DISCIPLINES",
-              "href": "./#disciplines",
-              "external": false
-            }
-          }
+          "content": {}
         }
       ]
     }
@@ -728,7 +733,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 1 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 1
+        }
+      ]
     },
     {
       "slug": "mithoon-concert-aftermovie",
@@ -750,7 +760,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 2 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 2
+        }
+      ]
     },
     {
       "slug": "studio-music-video",
@@ -772,7 +787,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 3 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 3
+        }
+      ]
     },
     {
       "slug": "sabali-fc-road",
@@ -794,7 +814,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 4 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 4
+        }
+      ]
     },
     {
       "slug": "creative-work-profile",
@@ -816,7 +841,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 5 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 5
+        }
+      ]
     },
     {
       "slug": "navam-event-hype-reel",
@@ -838,7 +868,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 6 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 6
+        }
+      ]
     },
     {
       "slug": "max-protein-yoga-day",
@@ -860,7 +895,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 7 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 7
+        }
+      ]
     },
     {
       "slug": "fathers-day-film",
@@ -882,7 +922,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 8 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 8
+        }
+      ]
     },
     {
       "slug": "nutralite-kids-expo-event-highlight",
@@ -904,7 +949,12 @@
       "homeGroup": null,
       "homeOrder": null,
       "featured": false,
-      "disciplineSlugs": [{ "slug": "video-editing", "sortOrder": 9 }]
+      "disciplineSlugs": [
+        {
+          "slug": "video-editing",
+          "sortOrder": 9
+        }
+      ]
     }
   ],
   "skillGroups": [
@@ -1023,7 +1073,13 @@
           "sortOrder": 4,
           "visible": true
         },
-        { "name": "KLING", "level": null, "iconAssetKey": null, "sortOrder": 5, "visible": true },
+        {
+          "name": "KLING",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 5,
+          "visible": true
+        },
         {
           "name": "SEEDANCE",
           "level": null,
@@ -1031,9 +1087,27 @@
           "sortOrder": 6,
           "visible": true
         },
-        { "name": "MINIMAX", "level": null, "iconAssetKey": null, "sortOrder": 7, "visible": true },
-        { "name": "FLUX", "level": null, "iconAssetKey": null, "sortOrder": 8, "visible": true },
-        { "name": "CLAUDE", "level": null, "iconAssetKey": null, "sortOrder": 9, "visible": true }
+        {
+          "name": "MINIMAX",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 7,
+          "visible": true
+        },
+        {
+          "name": "FLUX",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 8,
+          "visible": true
+        },
+        {
+          "name": "CLAUDE",
+          "level": null,
+          "iconAssetKey": null,
+          "sortOrder": 9,
+          "visible": true
+        }
       ]
     }
   ]

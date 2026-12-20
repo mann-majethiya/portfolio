@@ -64,6 +64,22 @@ export function isImageMime(mime: string): boolean {
   return mime.startsWith('image/');
 }
 
+export type MediaKind = 'image' | 'video' | 'pdf' | 'other';
+
+export function getMediaKind(mime: string): MediaKind {
+  if (mime.startsWith('image/')) return 'image';
+  if (mime.startsWith('video/')) return 'video';
+  if (mime === 'application/pdf') return 'pdf';
+  return 'other';
+}
+
+export function getAcceptForMediaKind(kind: MediaKind): string {
+  if (kind === 'image') return ALLOWED_IMAGE_MIMES.join(',');
+  if (kind === 'video') return ALLOWED_VIDEO_MIMES.join(',');
+  if (kind === 'pdf') return ALLOWED_PDF_MIMES.join(',');
+  return ALLOWED_UPLOAD_MIMES.join(',');
+}
+
 export function getMaxSizeForMime(mime: string): number {
   if (mime.startsWith('video/')) return MAX_VIDEO_BYTES;
   if (mime === 'application/pdf') return MAX_PDF_BYTES;

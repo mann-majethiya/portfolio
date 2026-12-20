@@ -7,6 +7,7 @@ import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/site/Reveal';
 import { StickyNote } from '@/components/site/StickyNote';
 import type { MediaRow } from '@/db/queries/media';
+import { getSiteSettings } from '@/db/queries/site';
 import type { ContactContent } from './schema';
 
 export interface ContactRendererProps {
@@ -15,7 +16,7 @@ export interface ContactRendererProps {
   resolvedMedia: Record<string, MediaRow>;
 }
 
-function toDownloadUrl(blobUrl?: string, fallbackUrl?: string): string | null {
+function toDownloadUrl(blobUrl?: string | null, fallbackUrl?: string | null): string | null {
   if (blobUrl) {
     try {
       const parsed = new URL(blobUrl);
@@ -33,12 +34,17 @@ function toDownloadUrl(blobUrl?: string, fallbackUrl?: string): string | null {
 
 /**
  * Contact home section Renderer (dark `ink` surface, DB-driven, tokens-only).
- * Matches live Framer: eyebrow + `Say hello` on one row across all breakpoints,
- * tilted StickyNote, orange email CTA (transitions to `paper` on hover), socials, and CV download.
+ * Presentation copy comes from the section; contact email, socials, and CV file
+ * come solely from `site_settings` (single source of truth).
  */
-export function ContactRenderer({ content, anchor, resolvedMedia }: ContactRendererProps) {
-  const cvMedia = content.cv.mediaId ? resolvedMedia[content.cv.mediaId] : undefined;
-  const cvHref = toDownloadUrl(cvMedia?.url, content.cv.fallbackUrl);
+export async function ContactRenderer({ content, anchor }: ContactRendererProps) {
+  const settings = await getSiteSettings();
+  const email = settings?.contactEmail ?? '';
+  const socials = settings?.socials ?? [];
+  const cvMedia = settings?.resumeMediaId
+    ? settings.resolvedMedia[settings.resumeMediaId]
+    : undefined;
+  const cvHref = toDownloadUrl(cvMedia?.url, settings?.resumeUrlFallback);
 
   return (
     <Section id={anchor ?? 'contact'} surface="ink" padding="contact">
@@ -50,7 +56,7 @@ export function ContactRenderer({ content, anchor, resolvedMedia }: ContactRende
             <p className="type-script text-accent shrink-0">{content.scriptTagline}</p>
           </Reveal>
 
-          {/* Main block: H1 + details row */}
+          {/* Main block: H2 + details row */}
           <Reveal className="flex flex-col gap-[var(--contact-main-gap)]">
             <Heading as="h2" variant="display" className="text-cream">
               {content.heading}
@@ -62,19 +68,21 @@ export function ContactRenderer({ content, anchor, resolvedMedia }: ContactRende
               </div>
 
               <div className="flex w-full max-w-[var(--contact-cta-w)] flex-col items-start">
-                <Button
-                  variant="primary"
-                  href={`mailto:${content.email}`}
-                  className="hover:bg-paper hover:border-paper min-h-[var(--contact-cta-h)] w-full transition-colors duration-[var(--dur-nav-hover)]"
-                >
-                  {content.email.toUpperCase()}
-                </Button>
+                {email ? (
+                  <Button
+                    variant="primary"
+                    href={`mailto:${email}`}
+                    className="hover:bg-paper hover:border-paper min-h-[var(--contact-cta-h)] w-full transition-colors duration-[var(--dur-nav-hover)]"
+                  >
+                    {email.toUpperCase()}
+                  </Button>
+                ) : null}
 
-                {content.socials.length > 0 ? (
+                {socials.length > 0 ? (
                   <div className="flex flex-wrap items-center gap-[var(--contact-socials-gap)] pt-4">
-                    {content.socials.map((social) => (
+                    {socials.map((social) => (
                       <SiteLink
-                        key={social.label}
+                        key={`${social.label}-${social.url}`}
                         href={social.url}
                         external
                         dimOnHover

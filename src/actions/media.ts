@@ -24,6 +24,7 @@ import {
   ALLOWED_PDF_MIMES,
   ALLOWED_VIDEO_MIMES,
   getMaxSizeForMime,
+  getMediaKind,
   isAllowedUploadPathname,
   isVercelBlobUrl,
   MAX_VIDEO_BYTES,
@@ -62,6 +63,7 @@ const listMediaSchema = z.object({
   type: z.enum(['all', 'image', 'svg', 'video', 'pdf']).optional().default('all'),
   page: z.number().int().min(1).optional().default(1),
   imagesOnly: z.boolean().optional().default(false),
+  pdfOnly: z.boolean().optional().default(false),
 });
 
 const usageSchema = z.object({
@@ -225,6 +227,16 @@ export const replaceMedia = adminAction(replaceMediaSchema, async (input) => {
 
   const validated = await fetchAndValidateUploadedBlob(input);
 
+  const existingKind = getMediaKind(existing.mime);
+  const newKind = getMediaKind(validated.mime);
+  if (existingKind !== newKind) {
+    await safeDeleteBlob(validated.url);
+    const article = (kind: string) => (kind === 'image' ? 'an' : 'a');
+    throw new Error(
+      `Cannot replace ${article(existingKind)} ${existingKind} with ${article(newKind)} ${newKind}. Please upload ${article(existingKind)} ${existingKind} file (SVG counts as an image).`,
+    );
+  }
+
   const [updated] = await db
     .update(media)
     .set({
@@ -300,6 +312,8 @@ export const listMediaAction = adminAction(
 
     if (input.imagesOnly) {
       conditions.push(inArray(media.mime, [...ALLOWED_IMAGE_MIMES]));
+    } else if (input.pdfOnly) {
+      conditions.push(inArray(media.mime, [...ALLOWED_PDF_MIMES]));
     } else if (input.type === 'image') {
       conditions.push(inArray(media.mime, [...ALLOWED_IMAGE_MIMES]));
     } else if (input.type === 'svg') {

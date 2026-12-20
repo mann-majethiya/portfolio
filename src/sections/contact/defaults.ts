@@ -6,8 +6,6 @@ export const contactDefaults: ContactContent = {
   scriptTagline: 'Say hello',
   heading: '',
   stickyNote: 'Get in touch about roles, collaborations or project enquiries.',
-  email: 'example@example.com',
-  socials: [],
   cv: {
     label: 'Download my CV',
     meta: 'PDF · Curriculum Vitae',

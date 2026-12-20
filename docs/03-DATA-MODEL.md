@@ -20,7 +20,7 @@ All tables use `id uuid pk default gen_random_uuid()`, `created_at`, `updated_at
 | nav_home | jsonb | `[{ label, href, external?, cta? }]` (About, Skills, Contact anchors) |
 | nav_subpages | jsonb | `[{ label, href, external?, cta? }]` (About, Work, Contact → `./#about`, `./#disciplines`, `./#contact`) |
 | footer | jsonb | `{ copyright, backToTopLabel, backToTopHref, disciplineLabel, disciplineCta }` |
-| theme_overrides | jsonb | accent color etc., maps onto CSS variables |
+| theme_overrides | jsonb | *Post-v1 / unused in v1* (column retained, no Settings UI) |
 | analytics | jsonb | provider ids |
 
 ### pages
@@ -124,6 +124,11 @@ z.object({
 Shared building blocks: `linkSchema { label, href, external }`, `mediaRef { mediaId, alt? }`, `richText` (Tiptap JSON).
 
 Initial section types (from the current Framer site): `hero, about, disciplines, selected-projects, skills, contact, footer`. Add more only when a new design requires it.
+
+**Single source of truth (`site_settings` vs `sections.content`):**
+- `site_settings` owns all site-wide data: `site_name`, `tagline`, `favicon_media_id`, `og_image_media_id`, `seo_defaults`, `contact_email`, `socials`, `resume_media_id`, `resume_url_fallback`, `nav_home`, `nav_subpages`, and `footer` (`copyright`, `backToTopLabel`, `backToTopHref`, `disciplineLabel`, `disciplineCta`).
+- `contact` section owns presentation copy only: `sectionNumber`, `label`, `scriptTagline`, `heading`, `stickyNote`, and `cv: { label, meta }`. It reads email, socials, and CV file from `site_settings`.
+- `footer` section has `{}` content and acts purely as a placement/visibility marker reading all copy and links from `site_settings.footer`.
 
 ## 3. Server Actions / API surface
 All admin actions: `requireAdmin()` → zod-parse → write → revalidate.

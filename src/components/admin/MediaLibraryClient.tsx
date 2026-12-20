@@ -13,7 +13,9 @@ import type { MediaUsageItem } from '@/lib/media-usage';
 import { uploadMediaFile } from '@/lib/media-upload-client';
 import {
   formatFileSize,
+  getAcceptForMediaKind,
   getMediaAcceptAttribute,
+  getMediaKind,
   isImageMime,
   type MediaFilterType,
 } from '@/lib/media-validation';
@@ -22,7 +24,6 @@ import { Field } from './Field';
 import { FormError } from './FormError';
 import { MediaPicker } from './MediaPicker';
 import { MediaThumbnail } from './MediaThumbnail';
-import { Select } from './Select';
 import { SubmitButton } from './SubmitButton';
 import { Textarea } from './Textarea';
 import { TextInput } from './TextInput';
@@ -425,18 +426,6 @@ export function MediaLibraryClient({ initialData }: { initialData: ListMediaResu
               setPage(1);
             }}
           />
-          <Select
-            className="sr-only"
-            aria-hidden="true"
-            value={filterType}
-            onChange={(e) => setFilterType(e.target.value as MediaFilterType)}
-          >
-            {FILTER_TABS.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </Select>
         </div>
       </div>
 
@@ -668,7 +657,7 @@ export function MediaLibraryClient({ initialData }: { initialData: ListMediaResu
                 <input
                   ref={replaceInputRef}
                   type="file"
-                  accept={getMediaAcceptAttribute(false)}
+                  accept={getAcceptForMediaKind(getMediaKind(selected.mime))}
                   className="hidden"
                   onChange={(e) => void handleReplaceFile(e.target.files?.[0])}
                 />

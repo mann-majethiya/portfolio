@@ -14,23 +14,25 @@ export interface MediaPickerProps {
   onClose: () => void;
   onSelect: (item: MediaItem) => void;
   imagesOnly?: boolean;
+  pdfOnly?: boolean;
   title?: string;
 }
 
 /**
  * Reusable modal media picker for Settings, Pages, Disciplines, Projects, and Skills editors.
- * Supports searching, type filtering, `imagesOnly`, and inline direct-to-Blob upload.
+ * Supports searching, type filtering, `imagesOnly`, `pdfOnly`, and inline direct-to-Blob upload.
  */
 export function MediaPicker({
   open,
   onClose,
   onSelect,
   imagesOnly = false,
+  pdfOnly = false,
   title = 'Select media',
 }: MediaPickerProps) {
   const toast = useToast();
   const [search, setSearch] = useState('');
-  const [type, setType] = useState<MediaFilterType>(imagesOnly ? 'image' : 'all');
+  const [type, setType] = useState<MediaFilterType>(imagesOnly ? 'image' : pdfOnly ? 'pdf' : 'all');
   const [page, setPage] = useState(1);
   const [items, setItems] = useState<MediaItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -46,9 +48,10 @@ export function MediaPicker({
       try {
         const res = await listMediaAction({
           search: opts.search,
-          type: imagesOnly && opts.type !== 'svg' ? 'image' : opts.type,
+          type: pdfOnly ? 'pdf' : imagesOnly && opts.type !== 'svg' ? 'image' : opts.type,
           page: opts.page,
           imagesOnly,
+          pdfOnly,
         });
         if (res.ok) {
           setItems(res.data.items);
@@ -61,7 +64,7 @@ export function MediaPicker({
         setLoading(false);
       }
     },
-    [imagesOnly, toast],
+    [imagesOnly, pdfOnly, toast],
   );
 
   useEffect(() => {
@@ -123,7 +126,11 @@ export function MediaPicker({
             <h2 id="media-picker-title" className="text-base font-semibold text-neutral-900">
               {title}
             </h2>
-            {imagesOnly ? <p className="text-xs text-neutral-500">Showing images only.</p> : null}
+            {imagesOnly ? (
+              <p className="text-xs text-neutral-500">Showing images only.</p>
+            ) : pdfOnly ? (
+              <p className="text-xs text-neutral-500">Showing PDF files only.</p>
+            ) : null}
           </div>
           <button
             type="button"
@@ -149,7 +156,7 @@ export function MediaPicker({
             />
           </div>
 
-          {!imagesOnly ? (
+          {!imagesOnly && !pdfOnly ? (
             <div className="w-36">
               <Select
                 aria-label="Filter media type"
@@ -172,7 +179,7 @@ export function MediaPicker({
             <input
               ref={fileInputRef}
               type="file"
-              accept={getMediaAcceptAttribute(imagesOnly)}
+              accept={pdfOnly ? 'application/pdf' : getMediaAcceptAttribute(imagesOnly)}
               className="hidden"
               onChange={(e) => void handleInlineUpload(e.target.files?.[0])}
             />
@@ -225,7 +232,7 @@ export function MediaPicker({
         {/* Footer pagination */}
         <div className="flex items-center justify-between border-t border-neutral-200 px-5 py-3 text-xs text-neutral-600">
           <span>
-            Page {page} of {totalPages} ({total} items)
+            Page {page} of {totalPages} ({total} {total === 1 ? 'item' : 'items'})
           </span>
           <div className="flex items-center gap-2">
             <button

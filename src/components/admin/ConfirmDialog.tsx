@@ -61,7 +61,7 @@ export function ConfirmDialog({
           {itemName ? (
             <>
               {' '}
-              <span className="font-medium break-all text-neutral-900">{itemName}</span>
+              <span className="font-medium break-words text-neutral-900">{itemName}</span>
             </>
           ) : null}
         </p>

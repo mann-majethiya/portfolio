@@ -23,7 +23,7 @@ Replace the Framer-hosted portfolio with a self-owned Next.js site on Vercel tha
 
 ### 3.2 Admin panel (`/admin`)
 - Secure login (see `05-ADMIN-PANEL.md`).
-- Edit **site settings**: name, tagline, logo, favicon, social links, contact email, nav links, footer, SEO defaults, theme accent overrides.
+- Edit **site settings**: name, tagline, logo, favicon, OG image, social links, contact email, CV file, nav links, footer, SEO defaults. *(Theme/accent colour overrides are post-v1 — the design is tuned around the existing accent colour.)*
 - Edit **every section** of every page: text, images, links, buttons, lists.
 - **Reorder, show/hide, add, duplicate, delete** sections on a page.
 - Full CRUD for **Disciplines, Projects, Skills groups**.

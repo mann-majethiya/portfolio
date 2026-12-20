@@ -1,12 +1,9 @@
 import { z } from 'zod';
-import { linkSchema } from '@/lib/validators';
 
-export const footerSchema = z.object({
-  copyright: z.string().min(1),
-  backToTopLabel: z.string().min(1),
-  backToTopHref: z.string().min(1),
-  disciplineLabel: z.string().min(1),
-  disciplineCta: linkSchema,
-});
+/**
+ * Footer section acts as a placement/visibility block on a page.
+ * All footer copy and links live solely in `site_settings.footer`.
+ */
+export const footerSchema = z.object({});
 
 export type FooterContent = z.infer<typeof footerSchema>;
