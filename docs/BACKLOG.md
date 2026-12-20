@@ -14,3 +14,6 @@ Items tracked for later phases per `AGENTS.md` §6.
 - [ ] **YouTube URL format note:** Home Project 08 (`Vroom Drag Meet`) URLs were verified verbatim as `https://youtube.com/shorts/{ID}`; `/video-editing` 01 & 09 embed URLs were confirmed on click; remaining YouTube IDs were extracted from `i.ytimg.com/vi_webp/{ID}/maxresdefault.webp` and stored as `https://www.youtube.com/embed/{ID}`.
 - [x] **Project 08 window bar quirk:** Resolved — approved deviation logged in `docs/04-DESIGN-SPEC.md` (render each tab's own label and the real tab count, e.g. `FINAL RENDER / 02`, `DAY 1 / 03`).
 - [x] **CV PDF MIME type:** Re-uploaded `seed/cv-pdf.pdf` explicitly as `application/pdf` and updated `media.mime`.
+- [ ] **Phase 7 project form scope:** Only expose fields in the admin project form that the public site actually renders (do not present unused fields unless wired).
+- [ ] **Optional video UX improvement:** Pause/unmount other playing YouTube iframes on the page when a user starts another video (Framer currently allows simultaneous playback across cards).
+- [ ] **Anchor deep-link / print reveal check (Phase 9/11):** `whileInView` sections start at `opacity: 0` until scrolled into view (matches Framer); consider `@media print` override to force `[data-reveal]` visible when printing.

@@ -129,6 +129,28 @@
   --projects-play-border: rgba(233, 228, 218, 0.5);
   --projects-tab-min-h: 66px;
   --projects-tab-min-h-mobile: 85px;
+
+  /* Skills, Contact & Footer tokens */
+  --skills-inner-gap: 72px;
+  --skills-subtitle-max: 315px;
+  --skills-row-py-desktop: 48px;
+  --skills-row-py-mobile: 36px;
+  --skills-num-w: 64px;
+  --skills-bars-gap: 24px;
+  --skills-chips-gap: 10px;
+  --skills-chips-max: 520px;
+  --skills-right-col-w: 560px;
+  --contact-inner-gap: 88px;
+  --contact-main-gap: 72px;
+  --contact-details-gap-desktop: 56px;
+  --contact-details-gap-tablet: 36px;
+  --contact-details-gap-mobile: 32px;
+  --contact-cta-w: 317px;
+  --contact-cta-h: 50px;
+  --contact-socials-gap: 24px;
+  --contact-socials-py: 14px;
+  --contact-cv-pt: 20px;
+  --contact-cv-pb: 8px;
   --disciplines-row-py-desktop: 30px;
   --disciplines-row-gap-desktop: 32px;
   --disciplines-row-gap-tablet: 20px;

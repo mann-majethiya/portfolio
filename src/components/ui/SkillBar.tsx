@@ -21,7 +21,7 @@ export function SkillBar({ label, percentage, icon, className = '' }: SkillBarPr
           {icon}
         </div>
       ) : null}
-      <div className="flex flex-col gap-2">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="type-ui text-ink">{label}</span>
         <div
           role="progressbar"
@@ -29,7 +29,7 @@ export function SkillBar({ label, percentage, icon, className = '' }: SkillBarPr
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={clamped}
-          className="bg-bar-track h-[var(--size-skill-track-h)] w-[var(--size-skill-track-w)] max-w-full overflow-hidden rounded-[var(--radius-pill)]"
+          className="bg-bar-track tablet:w-[var(--size-skill-track-w)] h-[var(--size-skill-track-h)] w-full max-w-full overflow-hidden rounded-[var(--radius-pill)]"
         >
           <div
             className="bg-accent h-full rounded-[var(--radius-pill)]"

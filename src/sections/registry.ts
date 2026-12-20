@@ -15,10 +15,13 @@ import { selectedProjectsSchema } from './selected-projects/schema';
 import { SelectedProjectsRenderer } from './selected-projects/Renderer';
 import { skillsDefaults } from './skills/defaults';
 import { skillsSchema } from './skills/schema';
+import { SkillsRenderer } from './skills/Renderer';
 import { contactDefaults } from './contact/defaults';
 import { contactSchema } from './contact/schema';
+import { ContactRenderer } from './contact/Renderer';
 import { footerDefaults } from './footer/defaults';
 import { footerSchema } from './footer/schema';
+import { FooterRenderer } from './footer/Renderer';
 
 export interface SectionRendererProps<TContent = unknown> {
   content: TContent;
@@ -74,18 +77,21 @@ export const sectionRegistry = {
     description: 'Skill groups rendered as progress bars or AI pill chips.',
     schema: skillsSchema,
     defaults: skillsDefaults,
+    Renderer: SkillsRenderer,
   }),
   contact: defineSection({
     label: 'Contact',
     description: 'Closing CTA with tilted sticky note, email button, socials, and CV link.',
     schema: contactSchema,
     defaults: contactDefaults,
+    Renderer: ContactRenderer,
   }),
   footer: defineSection({
     label: 'Footer',
     description: 'Copyright line, back-to-top link, and discipline-page footer action.',
     schema: footerSchema,
     defaults: footerDefaults,
+    Renderer: FooterRenderer,
   }),
 } as const;
 
