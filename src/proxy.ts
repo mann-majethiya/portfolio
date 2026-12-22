@@ -1,5 +1,5 @@
 import NextAuth from 'next-auth';
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import { sql } from 'drizzle-orm';
 import { authConfig } from '@/lib/auth.config';
 import { getDb } from '@/db/client';
@@ -122,11 +122,11 @@ const authProxy = auth((req) => {
  * 3. Returns a real first-hit HTTP 404 (with noindex) for unknown/draft/unpublished
  *    single-segment slugs so `cacheComponents` never serves a soft-404 on first request.
  */
-export async function proxy(req: NextRequest) {
+export async function proxy(req: NextRequest, event: NextFetchEvent) {
   const { pathname, search } = req.nextUrl;
 
   if (pathname.startsWith('/admin') || pathname.startsWith('/preview')) {
-    return authProxy(req, {} as never);
+    return authProxy(req, event as unknown as { params: Promise<Record<string, string>> });
   }
 
   if (
