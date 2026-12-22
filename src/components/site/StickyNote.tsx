@@ -9,7 +9,7 @@ export interface StickyNoteProps {
 export function StickyNote({ children, className = '' }: StickyNoteProps) {
   return (
     <div
-      className={`bg-paper type-script text-ink max-w-[330px] [transform:rotate(var(--rotate-sticky))] px-7 pt-[22px] pb-[26px] ${className}`.trim()}
+      className={`bg-paper type-script text-ink max-w-[330px] [transform:rotate(var(--rotate-sticky))] px-7 pt-[22px] pb-[26px] transition-transform duration-300 ease-out hover:-translate-y-1 hover:rotate-1 ${className}`.trim()}
     >
       {children}
     </div>
