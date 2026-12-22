@@ -125,10 +125,6 @@ const authProxy = auth((req) => {
 export async function proxy(req: NextRequest, event: NextFetchEvent) {
   const { pathname, search } = req.nextUrl;
 
-  if (pathname.startsWith('/admin') || pathname.startsWith('/preview')) {
-    return authProxy(req, event as unknown as { params: Promise<Record<string, string>> });
-  }
-
   if (
     pathname.startsWith('/api/') ||
     pathname.startsWith('/_next/') ||
@@ -136,6 +132,10 @@ export async function proxy(req: NextRequest, event: NextFetchEvent) {
     FILE_EXT_RE.test(pathname)
   ) {
     return NextResponse.next();
+  }
+
+  if (pathname.startsWith('/admin') || pathname.startsWith('/preview')) {
+    return authProxy(req, event as unknown as { params: Promise<Record<string, string>> });
   }
 
   // Canonical 308 redirect for trailing slashes (except root) and uppercase slugs.

@@ -15,7 +15,7 @@ export const authConfig = {
     strategy: 'jwt',
     maxAge: SESSION_MAX_AGE_SECONDS,
   },
-  trustHost: process.env.AUTH_TRUST_HOST === 'true' || process.env.VERCEL === '1',
+  trustHost: true,
   cookies: {
     sessionToken: {
       name: isProduction ? '__Secure-authjs.session-token' : 'authjs.session-token',
